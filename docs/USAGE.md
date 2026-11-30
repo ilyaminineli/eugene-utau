@@ -8,7 +8,10 @@
 
 - Encoding: Romaji
 - Format: CVVC
-- Pitches: C3 / G3 / C4
+- Subbanks and ranges:
+  - `_A4`: G4–B7
+  - `_A3`: G#3–B7
+  - `F3`: C1–F#4
 - Optimum BPM: 70–120
 - Recommended resamplers/tools: TIPS, Moresampler, WORLDLINE-R, wavtool4vcv
 
