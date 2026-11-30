@@ -2,7 +2,10 @@
   "name": "友人",
   "romanized_name": "Eugene",
   "type": "UTAU voicebank family",
-  "engines": ["UTAU", "OpenUtau"],
+  "engines": [
+    "UTAU",
+    "OpenUtau"
+  ],
   "language": "Japanese",
   "generations": [
     {
@@ -10,7 +13,16 @@
       "romanized_name": "Eugene",
       "release_date": "2026-06-12",
       "recording_method": "CVVC",
-      "pitches": ["C3", "G3", "C4"]
+      "subbanks": [
+        "_A4",
+        "_A3",
+        "F3"
+      ],
+      "ranges": [
+        "G4-B7",
+        "G#3-B7",
+        "C1-F#4"
+      ]
     },
     {
       "name": "友人RE",
@@ -19,8 +31,16 @@
       "release_tag": "友人RE",
       "release_date": "2026-10-05",
       "recording_method": "CVVC",
-      "subbanks": ["_G4", "_F3", "_B2"],
-      "ranges": ["F4-B7", "D#3-E4", "C1-D3"],
+      "subbanks": [
+        "_G4",
+        "_F3",
+        "_B2"
+      ],
+      "ranges": [
+        "F4-B7",
+        "D#3-E4",
+        "C1-D3"
+      ],
       "samples": "44.1kHz / 16-bit",
       "approximate_sample_size": "~500MB"
     }
