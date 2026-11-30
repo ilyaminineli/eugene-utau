@@ -22,7 +22,8 @@
         "G4-B7",
         "G#3-B7",
         "C1-F#4"
-      ]
+      ],
+      "specification_status": "Creator-confirmed mapping; original package metadata is not tracked in this repository. The GitHub release summary lists the third pitch label as _F3, so verify the exact suffix against the original archive before normalising it."
     },
     {
       "name": "友人RE",
@@ -42,7 +43,8 @@
         "C1-D3"
       ],
       "samples": "44.1kHz / 16-bit",
-      "approximate_sample_size": "~500MB"
+      "approximate_sample_size": "~500MB",
+      "specification_status": "Checked against the release package character.yaml and readme.txt."
     }
   ],
   "credits": {
@@ -56,6 +58,7 @@
     "website": "https://ilyaminineli.github.io/eugene-utau/",
     "wiki": "https://utau.fandom.com/wiki/%E5%8F%8B%E4%BA%BA",
     "original_bowlroll": "https://bowlroll.net/file/354839",
+    "original_release": "https://github.com/ilyaminineli/eugene-utau/releases/tag/release",
     "eugene_re_bowlroll": "https://bowlroll.net/file/361801",
     "eugene_re_release": "https://github.com/ilyaminineli/eugene-utau/releases/tag/%E5%8F%8B%E4%BA%BARE",
     "contact": "https://t.me/ilyaminineli"
