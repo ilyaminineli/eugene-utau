@@ -1,95 +1,93 @@
 # 友人 (Eugene) / 友人RE — Voicebank Specification
 
-This document consolidates the technical metadata for the 友人 voicebank family.
+This is the technical reference for both released generations. The generations are separate recordings of the same character and remain separate downloads.
+
+## How to read the subbank data
+
+The **subbank suffix** is the alias used by the bank metadata. The **range** is the tone range assigned to that subbank. Do not infer the alias from a sample-folder name: in the RE package, for example, the audio folders are named `G4`, `F3` and `B2`, while the packaged `character.yaml` assigns the suffixes `_G4`, `_F3` and `_B2`.
 
 ## Generation 1 — 友人
 
 - Engine: UTAU / OpenUtau
 - Language: Japanese
 - Recording: Japanese CVVC
-- Encoding: Romaji-encoded, CVVC aliased
-- Subbanks / pitches: `_A4`, `_A3`, `F3`
-- Ranges:
-  - `_A4`: G4–B7
-  - `_A3`: G#3–B7
-  - `F3`: C1–F#4
-- Optimum BPM: 70–120
-- Genres: Dark pop / Industrial / Experimental
-- Main strengths: Consonant clarity; high end; bass
+- Encoding: Romaji-encoded
+- Aliasing: CVVC
 
-The original voice is warm, intimate, gentle and expressive, with a slightly uncanny edge.
+### Subbanks and tone ranges
+
+| Subbank suffix | Tone range |
+|---|---|
+| `_A4` | G4–B7 |
+| `_A3` | G#3–B7 |
+| `F3` | C1–F#4 |
+
+- Optimum BPM: 70–120
+- Genres: dark pop, industrial and experimental
+- Documented strengths: consonant clarity, high register and bass
+
+**Source status:** The ranges and the third suffix spelling above follow the creator-confirmed original-bank specification. The public [original release](https://github.com/ilyaminineli/eugene-utau/releases/tag/release) lists the pitch labels as `_A4`, `_A3` and `_F3`, but does not publish the tone-range endpoints. Its third label therefore differs from the `F3` spelling recorded above. The original package's `character.yaml`, `prefix.map` and `oto.ini` are not tracked in this repository, so that final suffix spelling still needs a direct check against the original archive before it is treated as independently package-verified. Do not silently normalize it to `_F3`.
 
 ## Generation 2 — 友人RE
 
-**v2.0 · Released 05 October 2026**
+**友人RE (Eugene:RE) · v2.0 · Released 05 October 2026**
 
 ### Basic information
 
 | Field | Value |
 |---|---|
 | Name | 友人RE (Eugene:RE) |
-| Voice Provider | Possum Eugene |
-| Creator / Character Design | Ilya Minin (Eli) |
-| OTO / Technical | eikton |
+| Voice provider | Possum Eugene |
+| Creator / character design | Ilya Minin (Eli) |
+| OTO / technical | eikton |
 | Engine | UTAU / OpenUtau |
 | Language | Japanese |
 | Recording | Japanese CVVC |
-| Encoding | Romaji-encoded, CVVC aliased |
-| Samples | 44.1kHz / 16-bit |
-| Approx. sample size | ~500MB |
+| Encoding | Romaji-encoded |
+| Sample format | 44.1 kHz / 16-bit |
+| Approximate sample size | 500 MB |
 
-### Subbanks and ranges
+### Subbanks and tone ranges
 
-| Subbank / pitch | Range |
+| Subbank suffix in `character.yaml` | Tone range |
 |---|---|
 | `_G4` | F4–B7 |
 | `_F3` | D#3–E4 |
 | `_B2` | C1–D3 |
 
-### Features
+**Source status:** These suffixes and ranges were checked against the RE package's `character.yaml`; the packaged `readme.txt` independently repeats the same three pitch/range pairs. The archive's sample directories use the shorter folder names `G4`, `F3` and `B2`; those directory names are not a replacement for the metadata suffixes shown in the table.
 
-- Additional samples and consonant releases
-- Expanded phonetic coverage
-- Long vowels
-- Glottal stops
-- Vocal fry
-- Breath material
-- Rougher vocal textures
-- Laughs, giggles, sobs, coughs, throat sounds and gasps
-- Moresampler expressions: Breathiness, Tension, Growl, etc.
+### Recorded material and features
+
+The RE package includes the main Japanese CVVC recording, additional phonetic material and consonant releases, plus:
+
+- long vowels
+- glottal stops
+- vocal fry
+- breath and exhale samples
+- additional nasal and consonant material
+- L, V and TH material
+- English R and trilled R material
+- laughs, giggles, sobs, coughs, throat sounds and gasps
 
 ### Recommended setup
 
-- OpenUtau 0.10+ (Windows/Linux)
-- 4GB+ RAM
-- Moresampler
-- TIPS
-- WORLDLINE-R
-
-Moresampler is especially useful for custom expression control.
-
-| Parameter | Range | Function |
-|---|---:|---|
-| Velocity | 0–200 | Consonant strength |
-| Gender | -100 to 100 | Formant shift |
-| Tone Shift | -36 to 36 | Pitch selection |
-| Breathiness | 0–100 | Added noise |
-| Tension | -200 to 200 | Voice strength |
-| Growl | 0–100 | Guttural effect |
-
-## Voice character
-
-友人RE is a non-binary voicebank with a warm, lived-in timbre that feels intimate, distant and strangely returned. It sounds gentle and human while carrying mystery, melancholy and unresolved disappearance.
-
-The RE identity is best understood as **continuity through reconstruction**: the original 友人 remains preserved, while RE gives the same character a new and expanded voice.
+- OpenUtau 0.10+ (Windows / Linux)
+- 4 GB+ RAM
+- Moresampler or TIPS; WORLDLINE-R is also listed
+- Moresampler expressions: Breathiness, Tension and Growl, among others
 
 ## Credits
 
 - Creator: Ilya Minin (Eli)
-- Voice Provider: Possum Eugene
-- Character Design: Ilya Minin (Eli)
-- OTO / Technical: eikton
+- Voice provider: Possum Eugene
+- Character design: Ilya Minin (Eli)
+- OTO / technical: eikton
+- RE reclist optimisation: eikton
+- RE enhanced base-model development: Yar (AI Singers)
 
-## Canonical source
+## Release sources
 
-Use the generation-specific release material and terms for current distribution and permissions. The original 友人 release remains an archived, independent baseline.
+- [Original 友人 release](https://github.com/ilyaminineli/eugene-utau/releases/tag/release)
+- [友人RE v2.0 release](https://github.com/ilyaminineli/eugene-utau/releases/tag/%E5%8F%8B%E4%BA%BARE)
+- [Machine-readable family metadata](../voicebank.json)
