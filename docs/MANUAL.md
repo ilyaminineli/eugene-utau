@@ -1,6 +1,6 @@
 # 友人 (Eugene) — Official Manual Reference
 
-This file is a repository reference to the supplied official 友人 (Eugene) manual. The supplied manual is the authoritative source for the bank's metadata, character profile, technical information, and terms of use.
+This page records the character and voicebank details supplied for the project. Technical values for both generations are listed separately below; the detailed source notes are maintained in [VOICEBANK.md](VOICEBANK.md).
 
 ## Character Information
 
@@ -35,20 +35,41 @@ Eugene's character is tied to memory, disappearance and unfinished things. The c
 - Bright opaque blue stockings.
 - Layered necklaces with a bee pendant.
 
-The official manual explains that the horns are deliberately part of Eugene's identity, connected to his demonic symbolism and a memory involving an exorcism. They function as a symbol of defiance within the character concept.
+The horns are deliberately part of Eugene's identity, connected to his demonic symbolism and a memory involving an exorcism. They function as a symbol of defiance within the character concept.
 
-## Voicebank
+## Voicebank Technical Specifications
 
-- **Type:** Japanese UTAU CVVC voicebank
-- **Encoding:** Romaji-encoded
-- **Aliasing:** CVVC aliased
-- **Subbanks / pitches:**
-  - `_A4`: G4–B7
-  - `_A3`: G#3–B7
-  - `F3`: C1–F#4
+Both generations are Japanese CVVC banks encoded in Romaji. Their subbanks are not interchangeable: use the table for the generation installed in the project.
+
+### Original 友人
+
+| Subbank suffix | Tone range |
+|---|---|
+| `_A4` | G4–B7 |
+| `_A3` | G#3–B7 |
+| `F3` | C1–F#4 |
+
 - **Optimum BPM:** 70–120
 - **Genres:** Dark pop / Industrial / Experimental
-- **Features:** Consonant clarity, high end and bass
+- **Documented strengths:** Consonant clarity, high end and bass
+
+### 友人RE — v2.0
+
+Released 05 October 2026.
+
+| Subbank suffix | Tone range |
+|---|---|
+| `_G4` | F4–B7 |
+| `_F3` | D#3–E4 |
+| `_B2` | C1–D3 |
+
+- **Sample format:** 44.1 kHz / 16-bit
+- **Approximate sample size:** 500 MB
+- **Additional material:** Long vowels, glottal stops, vocal fry, breath/exhale samples, consonant releases, L, V, TH, English R, trilled R and non-speech vocal samples
+- **Recommended resamplers:** Moresampler, TIPS and WORLDLINE-R
+- **OpenUtau:** 0.10+ is listed in the RE package readme
+
+For the RE bank, the suffixes and tone ranges above match its packaged `character.yaml` and `readme.txt`. The original table follows the creator-confirmed original-bank specification; the original release summary uses a different spelling for its third pitch label. See the [technical specification](VOICEBANK.md) for the source note and distinction.
 
 ## Recommended Tools
 
