@@ -83,8 +83,6 @@ The RE package includes the main Japanese CVVC recording, additional phonetic ma
 - Voice provider: Possum Eugene
 - Character design: Ilya Minin (Eli)
 - OTO / technical: eikton
-- RE reclist optimisation: eikton
-- RE enhanced base-model development: Yar (AI Singers)
 
 ## Release sources
 
