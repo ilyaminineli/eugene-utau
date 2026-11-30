@@ -43,14 +43,17 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 | Language | Japanese |
 | Recording | CVVC |
 | Encoding | Romaji-encoded, CVVC aliased |
+| Samples | 44.1kHz / 16-bit |
+| Approx. sample size | ~500MB |
+| Recommended | Moresampler / TIPS / WORLDLINE-R |
+
+**Subbanks and ranges**
+
 | Subbank / pitch | Range |
 |---|---|
 | `_G4` | F4–B7 |
 | `_F3` | D#3–E4 |
 | `_B2` | C1–D3 |
-| Samples | 44.1kHz / 16-bit |
-| Approx. sample size | ~500MB |
-| Recommended | Moresampler / TIPS / WORLDLINE-R |
 
 ## Quick Links
 
