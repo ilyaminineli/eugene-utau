@@ -15,7 +15,14 @@ The original Japanese CVVC voicebank remains available as its own release.
 - Engine: UTAU / OpenUtau
 - Language: Japanese
 - Recording: Japanese CVVC
-- Pitches: C3 / G3 / C4
+**Subbanks and ranges**
+
+| Subbank / pitch | Range |
+|---|---|
+| `_A4` | G4–B7 |
+| `_A3` | G#3–B7 |
+| `F3` | C1–F#4 |
+
 - Recommended tools: TIPS, Moresampler, WORLDLINE-R, wavtool4vcv
 
 See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
@@ -36,8 +43,11 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 | Language | Japanese |
 | Recording | CVVC |
 | Encoding | Romaji-encoded, CVVC aliased |
-| Subbanks | _G4 / _F3 / _B2 |
-| Ranges | F4–B7 / D#3–E4 / C1–D3 |
+| Subbank / pitch | Range |
+|---|---|
+| `_G4` | F4–B7 |
+| `_F3` | D#3–E4 |
+| `_B2` | C1–D3 |
 | Samples | 44.1kHz / 16-bit |
 | Approx. sample size | ~500MB |
 | Recommended | Moresampler / TIPS / WORLDLINE-R |
