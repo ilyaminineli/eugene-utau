@@ -5,14 +5,30 @@
 ### 友人 — Original
 Released 12 June 2026. This generation remains the preserved baseline and stays available as an independent release.
 
+**Subbanks and ranges**
+
+| Subbank / pitch | Range |
+|---|---|
+| `_A4` | G4–B7 |
+| `_A3` | G#3–B7 |
+| `F3` | C1–F#4 |
+
 ### 友人RE — Eugene:RE v2.0
 Released 05 October 2026.
 
 - Japanese CVVC voicebank
-- 3 subbanks: _G4 / _F3 / _B2
 - Expanded phonetic coverage and additional consonants
 - Breath, vocal fry, rough textures and expressive material
 - Moresampler expression support
+
+**Subbanks and ranges**
+
+| Subbank / pitch | Range |
+|---|---|
+| `_G4` | F4–B7 |
+| `_F3` | D#3–E4 |
+| `_B2` | C1–D3 |
+
 - GitHub: https://github.com/ilyaminineli/eugene-utau/releases/tag/%E5%8F%8B%E4%BA%BARE
 - BowlRoll: https://bowlroll.net/file/361801
 
