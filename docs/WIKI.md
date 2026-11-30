@@ -27,13 +27,9 @@
 
 ## About
 
-Eugene is a quiet presence built around preservation, disappearance, memory, unfinished conversations, and the tension between familiarity and change.
+Eugene's character is associated with memory, disappearance and unfinished conversations. The project leaves the circumstances behind the preserved voice unexplained.
 
-The voicebank was created from a carefully preserved collection of vocal material, reconstructed phonemes, and extensive post-production. The result is an intimate timbre with warmth, softness, distance, and an uncanny edge.
-
-The circumstances behind the preserved voice are deliberately left unresolved. The voice remains as an archive of someone who may be somewhere else, or may no longer be here. The project does not pretend to answer what happened.
-
-Eugene is not intended to represent a perfectly clean or artificial singing voice. The imperfections and traces in the recording are part of the character of the bank.
+The voicebank combines preserved vocal material, reconstructed phonemes and post-production. Its recordings retain some of the texture of the source material.
 
 ## Name
 
@@ -55,9 +51,7 @@ The horns are an intentional part of Eugene's identity rather than a generic cos
 
 ## Personality and themes
 
-Eugene is associated with preservation, disappearance, memory, unfinished conversations, and the tension between familiarity and change.
-
-He tends to fit works that are melancholic, eerie, intimate, experimental, or emotionally restrained. His character is deliberately allowed to remain imperfect and unresolved.
+Eugene is associated with memory, disappearance and unfinished conversations. He tends to fit works that are melancholic, eerie, intimate, experimental or emotionally restrained.
 
 ### Likes
 
@@ -84,7 +78,7 @@ He tends to fit works that are melancholic, eerie, intimate, experimental, or em
 
 ## Voicebank
 
-The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, intimate tone and a slightly uncanny edge.
+The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, gentle tone and a slightly uncanny edge.
 
 ### Technical profile
 
@@ -97,23 +91,21 @@ The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, inti
 
 ## Voicebank generations
 
-The project keeps different generations as a lineage rather than replacing older releases.
+The project keeps different generations as separate releases.
 
 ### 友人 — Original
 
-The original public voicebank and the foundation of the project. Its identity, recordings, documentation, and historical release remain preserved as the baseline of the family.
+The original public voicebank and the foundation of the project. Its recordings and release remain available as the first generation.
 
 ### 友人RE
 
-A rebuilt and expanded generation intended to keep the identity of the original while adding more recording detail, phonetic coverage, expressive material, and improved technical flexibility.
-
-RE is scheduled for release on **05 November 2026**.
+The second recording generation, released on **05 October 2026**. It adds phonetic coverage, expressive samples and further technical controls.
 
 Private development also includes work on an enhanced base model with **Yar (AI Singers)**, while **eikton** contributes to optimisation of the updated reclist and technical setup.
 
 ## Usage
 
-The voicebank is intended for UTAU and OpenUtau workflows. Always check the repository's current terms and release documentation before using Eugene in a public or commercial project.
+The voicebank is intended for UTAU and OpenUtau workflows. Check the repository's current terms and release documentation before using Eugene in a public or commercial project.
 
 See:
 
