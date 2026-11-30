@@ -1,16 +1,16 @@
-# 友人 (Eugene) / 友人RE — Japanese UTAU Voicebank Family
+# 友人 (Eugene) / 友人RE — Japanese UTAU Voicebanks
 
 Official repository for **友人 (Eugene)** and **友人RE (Eugene:RE)** by **Ilya Minin (Eli)**.
 
 > **The Friend You Hear Differently.**
 
-The archive keeps the original 友人 voicebank preserved while 友人RE expands the same character through a new recording foundation, broader phonetic coverage and additional expressive material.
+This repository contains the original 友人 voicebank and its later recording, 友人RE. Both generations remain available as separate releases.
 
 ## Voicebank Line
 
 ### 友人 — Original
 
-The original Japanese CVVC voicebank remains the preserved baseline.
+The original Japanese CVVC voicebank remains available as its own release.
 
 - Engine: UTAU / OpenUtau
 - Language: Japanese
@@ -24,9 +24,7 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 
 **Version v2.0 · Released 05 October 2026**
 
-友人RE is a rebuilt and expanded Japanese CVVC voicebank made from preserved remnants, rebuilt phonemes and extensive post-production. Its timbre is warm, lived-in and intimate, with a distant, slightly uncanny quality.
-
-It is designed as a continuation of 友人, not a replacement.
+友人RE is the second recording generation of the same character. It adds phonetic material and samples for breath, vocal fry, rougher textures and non-standard vocal sounds. The original bank remains unchanged and available separately.
 
 #### RE specifications
 
@@ -43,8 +41,6 @@ It is designed as a continuation of 友人, not a replacement.
 | Samples | 44.1kHz / 16-bit |
 | Approx. sample size | ~500MB |
 | Recommended | Moresampler / TIPS / WORLDLINE-R |
-
-RE includes additional samples and consonant releases, plus expressive material such as breath, rough textures, vocal fry and non-standard performance samples.
 
 ## Quick Links
 
@@ -64,9 +60,7 @@ RE includes additional samples and consonant releases, plus expressive material 
 
 ## About 友人RE
 
-友人RE is a non-binary voicebank with a warm, lived-in timbre that feels intimate, distant and strangely returned. It exists as a quiet echo of someone beloved — a voice that was never meant to be lost and has somehow found its way back.
-
-The original 友人 stays available as its own preserved generation.
+友人RE is the second recording of the character, with a warm, gentle voice and additional phonetic and expressive samples. The original 友人 remains available as a separate generation.
 
 ## Installation
 
@@ -97,7 +91,7 @@ Commercial use requires contacting the author. The voicebank and included assets
 
 ## Character
 
-友人 is a non-binary character using he/him pronouns, associated with memory, disappearance, unfinished things and the feeling of someone returning from somewhere that cannot be named.
+友人 is a non-binary character using he/him pronouns. The character's themes include memory, disappearance and unfinished things. The original and RE voicebanks are separate recordings of the same character.
 
 For 友人RE, the preserved voice is treated as a voice reconstructed from fragments and returned through a new recording generation.
 
