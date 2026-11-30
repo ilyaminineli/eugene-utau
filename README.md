@@ -15,6 +15,7 @@ The original Japanese CVVC voicebank remains available as its own release.
 - Engine: UTAU / OpenUtau
 - Language: Japanese
 - Recording: Japanese CVVC
+
 **Subbanks and ranges**
 
 | Subbank / pitch | Range |
