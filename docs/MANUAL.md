@@ -42,8 +42,10 @@ The official manual explains that the horns are deliberately part of Eugene's id
 - **Type:** Japanese UTAU CVVC voicebank
 - **Encoding:** Romaji-encoded
 - **Aliasing:** CVVC aliased
-- **Pitches:** C3 / G3 / C4
-- **Range:** G#3–D3
+- **Subbanks / pitches:**
+  - `_A4`: G4–B7
+  - `_A3`: G#3–B7
+  - `F3`: C1–F#4
 - **Optimum BPM:** 70–120
 - **Genres:** Dark pop / Industrial / Experimental
 - **Features:** Consonant clarity, high end and bass
