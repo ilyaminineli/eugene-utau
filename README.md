@@ -93,7 +93,7 @@ Commercial use requires contacting the author. The voicebank and included assets
 
 友人 is a non-binary character using he/him pronouns. The character's themes include memory, disappearance and unfinished things. The original and RE voicebanks are separate recordings of the same character.
 
-For 友人RE, the preserved voice is treated as a voice reconstructed from fragments and returned through a new recording generation.
+The RE release uses a new recording set while keeping the same character.
 
 ## Repository Structure
 
