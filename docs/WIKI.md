@@ -21,7 +21,6 @@
 | Reclist optimisation | eikton |
 | Language | Japanese |
 | Reclist | Japanese CVVC |
-| Range | C1–F#4 |
 | Optimum | 70–120 BPM |
 | Style | Dark pop, industrial, experimental |
 
@@ -80,6 +79,22 @@ Eugene is associated with memory, disappearance and unfinished conversations. He
 
 The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, gentle tone and a slightly uncanny edge.
 
+### Original 友人 — subbanks and ranges
+
+| Subbank / pitch | Range |
+|---|---|
+| `_A4` | G4–B7 |
+| `_A3` | G#3–B7 |
+| `F3` | C1–F#4 |
+
+### 友人RE — subbanks and ranges
+
+| Subbank / pitch | Range |
+|---|---|
+| `_G4` | F4–B7 |
+| `_F3` | D#3–E4 |
+| `_B2` | C1–D3 |
+
 ### Technical profile
 
 - **Encoding:** Romaji
@@ -87,7 +102,6 @@ The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, gent
 - **Language:** Japanese
 - **Recommended tempo:** 70–120 BPM
 - **Recommended use:** dark pop, industrial, experimental, melancholic and atmospheric arrangements
-- **Approximate range:** C1–F#4
 
 ## Voicebank generations
 
