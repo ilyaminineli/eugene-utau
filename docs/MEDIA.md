@@ -1,8 +1,8 @@
 # Eugene Media Archive
 
-This file records finished works that demonstrate or feature 友人 (Eugene). It is an archival index; the individual works remain on their original platforms.
+This file lists released works featuring 友人 (Eugene). Each work remains hosted on its original platform.
 
-## Official / Eugene-centered works
+## Works centred on Eugene
 
 ### しあわせがこわい
 
@@ -11,7 +11,7 @@ This file records finished works that demonstrate or feature 友人 (Eugene). It
 **Voice:** 友人 (Eugene)  
 **YouTube:** https://youtu.be/K9z59T5WcG0
 
-Released June 2026 alongside the Eugene voicebank. The public release text describes Eugene as Eli's fourth UTAUloid and emphasizes a voice assembled from preserved fragments, reconstructed phonemes and memory. The work is the primary listening reference for the released bank.
+Released in June 2026 alongside the Eugene voicebank. The public release text describes Eugene as Eli's fourth UTAUloid and refers to preserved fragments, reconstructed phonemes and memory. This is the main listening reference for the original bank.
 
 ## Works featuring Eugene with other voicebanks
 
@@ -21,7 +21,7 @@ Released June 2026 alongside the Eugene voicebank. The public release text descr
 **Voices:** タキスマナ (Takismana) + 友人 (Eugene)  
 **YouTube:** https://youtu.be/0SrTzStv-j4
 
-The public release credit describes significant help from Ilya Minin (Eli) with visual materials, sophisticated tuning and mastering. This is an important example of Eugene functioning as part of a multi-voicebank work rather than only as a solo voice.
+The public release credit notes Ilya Minin (Eli)'s contributions to visual materials, tuning and mastering. Eugene appears here alongside another voicebank.
 
 ## Other discovered references
 
@@ -30,11 +30,11 @@ The public release credit describes significant help from Ilya Minin (Eli) with 
 A Japanese custom-voicebank cover using **タキスマナ (Takismana)** and **茜音イーライ (Akane Iirai)**.  
 **YouTube:** https://youtu.be/eGvrAAnUAbI
 
-This work is relevant to the broader eli_lab voicebank ecosystem and demonstrates the updated Iirai bank in a shared vocal arrangement.
+This work features two other voicebanks from the broader eli_lab project.
 
 ## Future media
 
-Add later:
+Possible additions:
 
 - official demos
 - original songs
@@ -45,8 +45,8 @@ Add later:
 - UST/USTX examples
 - community works featuring Eugene
 
-When adding a work, record title, date, creators, Eugene's role, source link, credits and release/version where available.
+For each entry, record the title, date, creators, Eugene's role, source link, credits and release/version where available.
 
 ## Source notes
 
-External discovery currently confirms the Eugene release announcement, `しあわせがこわい`, `Gonshan`, and the Wellerman collaboration. Telegram itself is not fully indexable through the available public search interface, so unverified Telegram-only details should not be promoted to canonical metadata until the original post can be retrieved directly.
+The available public sources confirm the Eugene release announcement, `しあわせがこわい`, `Gonshan` and the Wellerman collaboration. Telegram is not fully indexed by public search, so details found only there should be added after the original post can be checked.
