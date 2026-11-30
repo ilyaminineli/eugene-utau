@@ -19,13 +19,11 @@ This file is a repository reference to the supplied official 友人 (Eugene) man
 
 ## Personality
 
-友人 (Eugene) is a non-binary UTAU voicebank with a remarkable, lived-in timbre that carries both intimacy and distance.
+友人 (Eugene) is a non-binary UTAU voicebank. The voice is warm and gentle, with a slightly uncanny quality.
 
-His voice was created from a carefully preserved collection of remnants, rebuilt phonemes, and heavily post-produced material, giving the feeling of someone speaking back through layers of memory.
+The recordings combine preserved vocal material, reconstructed phonemes and post-production. The result keeps some of the texture of the source material rather than aiming for a perfectly clean synthetic voice.
 
-Eugene does not sound artificial in the usual sense; he sounds as though he has returned from somewhere no one can name. His voice is warm and gentle, with a trace of mystery, as if he is still trying to remember the shape of his own voice.
-
-Eugene is a quiet presence in the universe, appearing only when something important has been left unfinished. His existence is tied to a disappearance that was never fully explained, which makes him both deeply personal and hauntingly unresolved.
+Eugene's character is tied to memory, disappearance and unfinished things. The circumstances behind that disappearance remain unexplained in the project material.
 
 ## Visual Design
 
