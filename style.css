@@ -857,3 +857,83 @@ footer {
     transition: none !important;
   }
 }
+
+/* Reading comfort: increase text size and rhythm without changing layout geometry. */
+:root {
+  --reading-size: 1.05rem;
+  --reading-leading: 1.82;
+}
+body {
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
+}
+main p,
+main li,
+main dd,
+main blockquote,
+main .timeline-content,
+main .voice-card-body p,
+main .resource-card p,
+main .feature-card p,
+main .gallery-card p,
+main .doc-card p,
+main .media-copy p,
+main .media-card p,
+main .callout {
+  font-size: 1rem;
+  line-height: var(--reading-leading);
+}
+main .lead,
+main .section-lead {
+  max-width: 72ch;
+  font-size: 1.12rem;
+  line-height: 1.85;
+}
+main .small-note {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+main .profile-list dt,
+main .mini-spec span,
+main .spec-table th {
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+main .profile-list dd,
+main .mini-spec strong,
+main .spec-table td {
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+main .audio-card span,
+main .download-meta,
+main .contact-info p,
+main .timeline-content li,
+main .revision span,
+main .expression-grid span {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+main h2,
+main h3 {
+  line-height: 1.25;
+}
+main p + p {
+  margin-top: 0.85em;
+}
+main li + li {
+  margin-top: 0.3em;
+}
+main :where(a, button, input, textarea, select) {
+  scroll-margin-top: 5rem;
+}
+@media (min-width: 761px) {
+  main {
+    --reading-measure: 74ch;
+  }
+  main > section > p:not(.eyebrow),
+  main .paper-section > p,
+  main .timeline-content p {
+    max-width: var(--reading-measure);
+  }
+}
