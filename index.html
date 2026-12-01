@@ -29,8 +29,81 @@
       href="https://fonts.googleapis.com/css2?family=BIZ+UDMincho&display=swap"
       rel="stylesheet"
     />
+  
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://ilyaminineli.github.io/eugene-utau/#website",
+          "url": "https://ilyaminineli.github.io/eugene-utau/",
+          "name": "友人 (Eugene) Voicebank Archive",
+          "inLanguage": [
+            "en",
+            "ja"
+          ],
+          "publisher": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#creator"
+          },
+          "about": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#character"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://ilyaminineli.github.io/eugene-utau/#creator",
+          "name": "Ilya Minin (Eli)",
+          "url": "https://github.com/ilyaminineli/",
+          "sameAs": [
+            "https://t.me/ilyaminineli"
+          ],
+          "jobTitle": "Voicebank creator and character designer"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://ilyaminineli.github.io/eugene-utau/#character",
+          "name": "友人",
+          "alternateName": "Eugene",
+          "description": "Fictional character represented by two generations of Japanese CVVC UTAU voicebanks.",
+          "url": "https://ilyaminineli.github.io/eugene-utau/eugene.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://ilyaminineli.github.io/eugene-utau/eugene.html#voicebank",
+          "name": "友人 — Original Japanese CVVC Voicebank",
+          "url": "https://ilyaminineli.github.io/eugene-utau/eugene.html",
+          "genre": "Japanese CVVC UTAU voicebank",
+          "inLanguage": "ja",
+          "creator": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#creator"
+          },
+          "character": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#character"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "@id": "https://ilyaminineli.github.io/eugene-utau/eugene-re.html#voicebank",
+          "name": "友人RE (Eugene:RE)",
+          "version": "v2.0",
+          "datePublished": "2026-10-05",
+          "url": "https://ilyaminineli.github.io/eugene-utau/eugene-re.html",
+          "genre": "Japanese CVVC UTAU voicebank",
+          "inLanguage": "ja",
+          "creator": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#creator"
+          },
+          "character": {
+            "@id": "https://ilyaminineli.github.io/eugene-utau/#character"
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="site-header-inner">
         <a class="site-title-link" href="index.html"
@@ -42,7 +115,7 @@
       </div>
     </header>
     <nav aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a><a href="info.html">Lineup</a
+      <a class="active" href="index.html" aria-current="page">Home</a><a href="info.html">Lineup</a
       ><a href="eugene.html">Character</a><a href="history.html">History</a
       ><a href="music.html">Music</a><a href="resources.html">Resources</a
       ><a href="download.html">Download</a
@@ -51,7 +124,7 @@
         ><span class="lang-other">日本語</span></a
       >
     </nav>
-    <main>
+    <main id="main-content">
       <section class="home-hero">
         <div class="home-hero-copy">
           <p class="eyebrow">友人 · EUGENE</p>

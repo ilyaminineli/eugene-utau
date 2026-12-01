@@ -182,3 +182,152 @@ main :where(p, li) {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Site-wide accessibility and small-screen refinements. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  color: #fffdf9;
+  background: #253d3f;
+  border: 2px solid #fffdf9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 700;
+  transform: translateY(-180%);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+:focus-visible {
+  outline: 3px solid #253d3f;
+  outline-offset: 3px;
+}
+nav a:focus-visible,
+nav .language-switcher:focus-visible {
+  outline-color: #fffdf9;
+}
+nav a,
+.language-switcher,
+.button,
+.text-link,
+.doc-link,
+.family-tab,
+.download-link,
+.contact-card {
+  min-height: 44px;
+}
+nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.button,
+.text-link,
+.doc-link {
+  line-height: 1.35;
+}
+.spec-table {
+  table-layout: fixed;
+}
+.spec-table caption {
+  padding: 0.35rem 0.65rem;
+  color: var(--muted);
+  text-align: left;
+  font-weight: 700;
+}
+.spec-table th,
+.spec-table td {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+@media (max-width: 480px) {
+  .spec-table {
+    font-size: 0.9rem;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 0.5rem 0.38rem;
+  }
+  nav a {
+    padding: 0.65rem 0.72rem;
+  }
+}
+/* Japanese typesetting: preserve the Mincho-led art direction while improving
+   punctuation handling, glyph spacing and line rhythm on narrow screens. */
+html[lang="ja"] body,
+html[lang="ja"] button,
+html[lang="ja"] input,
+html[lang="ja"] textarea,
+html[lang="ja"] select {
+  font-family: "BIZ UDMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-feature-settings: "palt" 1;
+  font-kerning: normal;
+  font-variant-east-asian: proportional-width;
+  letter-spacing: 0.012em;
+  line-height: 1.92;
+}
+html[lang="ja"] main {
+  line-break: strict;
+  word-break: normal;
+  hyphens: none;
+}
+html[lang="ja"] main :where(p, li, dd, blockquote, td, th) {
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+  overflow-wrap: anywhere;
+}
+html[lang="ja"] main :where(h1, h2, h3) {
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+}
+html[lang="ja"] .page-intro h1 span,
+html[lang="ja"] .voice-hero h1 span {
+  letter-spacing: 0.025em;
+}
+html[lang="ja"] .section-heading h2 {
+  letter-spacing: 0.012em;
+}
+html[lang="ja"] .eyebrow,
+html[lang="ja"] .section-heading > span {
+  letter-spacing: 0.07em;
+}
+html[lang="ja"] nav a,
+html[lang="ja"] .language-switcher {
+  font-size: 0.82rem;
+  letter-spacing: 0.012em;
+}
+html[lang="ja"] main .lead,
+html[lang="ja"] main .section-lead {
+  font-size: 1.12rem;
+  line-height: 1.95;
+  max-width: 48em;
+}
+@media (max-width: 760px) {
+  html[lang="ja"] body {
+    font-size: 1.03rem;
+  }
+  html[lang="ja"] main :where(p, li, dd, blockquote, td, th) {
+    line-height: 1.98;
+  }
+  html[lang="ja"] nav {
+    row-gap: 0.5rem;
+  }
+}
