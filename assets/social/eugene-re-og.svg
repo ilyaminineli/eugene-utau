@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">友人RE — Eugene:RE</title>
+  <desc id="desc">Social preview for the second recording of the Japanese CVVC UTAU voicebank 友人, released 5 October 2026.</desc>
+  <defs>
+    <filter id="paper" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <linearGradient id="paperTone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7efdf"/>
+      <stop offset=".55" stop-color="#eee0c9"/>
+      <stop offset="1" stop-color="#f5ead7"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#6d8fb3" stroke-opacity=".24" stroke-width="1"/>
+    </pattern>
+    <clipPath id="rightPanel"><rect x="930" y="160" width="220" height="250"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#paperTone)"/>
+  <rect width="1200" height="630" fill="#f6eddd" opacity=".32" filter="url(#paper)"/>
+  <path d="M44 40V590M44 40H1156M44 590H1156" fill="none" stroke="#253d3f" stroke-opacity=".62" stroke-width="1.4"/>
+  <rect x="62" y="182" width="120" height="260" fill="#253d3f"/>
+  <rect x="164" y="215" width="142" height="220" fill="#b99bcf" opacity=".5"/>
+  <path d="M83 420C120 350 120 285 155 245C180 275 186 300 205 320" fill="none" stroke="#51445e" stroke-width="2.2" opacity=".78"/>
+  <path d="M150 308l-30-22m31 22 22-34m-37 79-35-6m35 6 23-25m-29 86-33-17m33 17 28-25" fill="none" stroke="#51445e" stroke-width="1.5" opacity=".55"/>
+  <path d="M92 58H770" fill="none" stroke="#253d3f" stroke-width="2"/>
+  <text x="92" y="49" fill="#253d3f" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="6">JAPANESE CVVC VOICEBANK</text>
+  <text x="92" y="105" fill="#a9665c" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="5">SECOND RECORDING</text>
+  <path d="M705 98h420" stroke="#a9665c" stroke-width="1.5" opacity=".7"/>
+  <path d="M710 98l14-2 9-8 8 19 8-12 10-3 7 7 10-17 8 29 8-20 9 1 8 10 8-7 12-2 12-11 8 19 10-5 10 1 8-8 8 14 10-11 10 6 8-1 10-8 9 14 10-4 10-1 12-8 8 12 11-5 10-4" fill="none" stroke="#a9665c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(330 0)">
+    <text x="0" y="330" fill="#253d3f" font-family="'BIZ UDMincho', 'Yu Mincho', serif" font-size="136" font-weight="700" letter-spacing="2">友人RE</text>
+    <text x="8" y="405" fill="#253d3f" font-family="Georgia, 'Times New Roman', serif" font-size="48" font-style="italic" letter-spacing="5">Eugene:RE</text>
+    <path d="M0 447H760" stroke="#253d3f" stroke-width="1.5"/>
+    <path d="M420 435l-20 40m42-40-20 40" stroke="#a9665c" stroke-width="6" opacity=".75"/>
+    <text x="0" y="515" fill="#253d3f" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="4">UTAU / OpenUtau</text>
+    <text x="760" y="515" text-anchor="end" fill="#253d3f" font-family="Georgia, 'Times New Roman', serif" font-size="25" letter-spacing="3">05 OCTOBER 2026</text>
+    <path d="M0 535H760" stroke="#253d3f" stroke-width="1.2"/>
+  </g>
+  <g clip-path="url(#rightPanel)">
+    <rect x="930" y="160" width="220" height="250" fill="url(#grid)"/>
+    <path d="M930 342c18-35 22-8 34-63 12-54 18 43 32 0s18-43 28 4 20 12 31-34 16 54 31 4 22 9 30 52 20-27 34-50" fill="none" stroke="#9c7ab7" stroke-width="3" opacity=".72"/>
+    <path d="M930 382c20-20 32 22 50-6s18-32 36-1 21-6 34-17 18 34 35 0 26 5 37-4 22 25 40-7" fill="none" stroke="#a9665c" stroke-width="2" opacity=".72"/>
+  </g>
+  <rect x="930" y="160" width="220" height="250" fill="none" stroke="#51445e" stroke-width="1.5"/>
+  <path d="M1128 38v48m-24-24h48M65 550h145M1050 570h100" stroke="#a9665c" stroke-width="2" opacity=".65"/>
+  <rect x="1058" y="0" width="95" height="35" fill="#a9665c" opacity=".7"/>
+  <path d="M0 580h120l26 50H0z" fill="#a9665c" opacity=".78"/>
+  <path d="M1088 630l54-70 58 70" fill="#253d3f"/>
+  <text x="96" y="565" fill="#51445e" font-family="Georgia, 'Times New Roman', serif" font-size="14" letter-spacing="3">ELI_LAB · VOICEBANK ARCHIVE</text>
+</svg>
