@@ -154,3 +154,31 @@ nav a {
 }
 
 /* Pages deployment refresh: responsive navigation and compact action buttons are part of this shared stylesheet. */
+
+/* Reading comfort additions are deliberately typographic only; grid and card sizing stay intact. */
+main :where(p, li, dd, blockquote) {
+  text-wrap: pretty;
+}
+main :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+main a {
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 0.07em;
+}
+main :where(p, li) {
+  overflow-wrap: break-word;
+}
+@media (max-width: 760px) {
+  body {
+    font-size: 1.02rem;
+  }
+  main .lead,
+  main .section-lead {
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
