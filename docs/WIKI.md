@@ -6,23 +6,23 @@
 
 ## Profile
 
-| Field | Information |
-|---|---|
-| Name | 友人 (Eugene) |
-| Type | UTAUloid / UTAU voicebank |
-| Pronouns | he/him |
-| Gender | non-binary / androgynous |
-| Age | 20 |
-| Height | 159 cm |
-| Voice provider | Possum Eugene |
-| Creator / character design | Ilya Minin (Eli) |
-| Oto / technical work | eikton |
-| Enhanced base model / private development | Yar (AI Singers) |
-| Reclist optimisation | eikton |
-| Language | Japanese |
-| Reclist | Japanese CVVC |
-| Optimum | 70–120 BPM |
-| Style | Dark pop, industrial, experimental |
+| Field                                     | Information                        |
+| ----------------------------------------- | ---------------------------------- |
+| Name                                      | 友人 (Eugene)                      |
+| Type                                      | UTAUloid / UTAU voicebank          |
+| Pronouns                                  | he/him                             |
+| Gender                                    | non-binary / androgynous           |
+| Age                                       | 20                                 |
+| Height                                    | 159 cm                             |
+| Voice provider                            | Possum Eugene                      |
+| Creator / character design                | Ilya Minin (Eli)                   |
+| Oto / technical work                      | eikton                             |
+| Enhanced base model / private development | Yar (AI Singers)                   |
+| Reclist optimisation                      | eikton                             |
+| Language                                  | Japanese                           |
+| Reclist                                   | Japanese CVVC                      |
+| Optimum                                   | 70–120 BPM                         |
+| Style                                     | Dark pop, industrial, experimental |
 
 ## About
 
@@ -81,19 +81,19 @@ The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, gent
 
 ### Original 友人 — subbanks and ranges
 
-| Subbank / pitch | Range |
-|---|---|
-| `_A4` | G4–B7 |
-| `_A3` | G#3–B7 |
-| `F3` | C1–F#4 |
+| Subbank / pitch | Range  |
+| --------------- | ------ |
+| `_A4`           | G4–B7  |
+| `_A3`           | G#3–B7 |
+| `F3`            | C1–F#4 |
 
 ### 友人RE — subbanks and ranges
 
-| Subbank / pitch | Range |
-|---|---|
-| `_G4` | F4–B7 |
-| `_F3` | D#3–E4 |
-| `_B2` | C1–D3 |
+| Subbank / pitch | Range  |
+| --------------- | ------ |
+| `_G4`           | F4–B7  |
+| `_F3`           | D#3–E4 |
+| `_B2`           | C1–D3  |
 
 ### Technical profile
 
@@ -152,4 +152,4 @@ See [MEDIA.md](MEDIA.md) for the current media archive.
 
 ---
 
-*This page is the repository's character reference. For current release information, use the dedicated voicebank pages and release documentation.*
+_This page is the repository's character reference. For current release information, use the dedicated voicebank pages and release documentation._

@@ -13,10 +13,10 @@ Released 12 June 2026.
 **Creator-confirmed subbanks and tone ranges**
 
 | Subbank suffix | Tone range |
-|---|---|
-| `_A4` | G4–B7 |
-| `_A3` | G#3–B7 |
-| `F3` | C1–F#4 |
+| -------------- | ---------- |
+| `_A4`          | G4–B7      |
+| `_A3`          | G#3–B7     |
+| `F3`           | C1–F#4     |
 
 The GitHub release summary lists the three pitch labels as `_A4`, `_A3` and `_F3`, but does not publish range endpoints. Its third label differs from the creator-confirmed `F3` spelling shown here. The original package's configuration files are not tracked in this repository; check the original archive's metadata before changing that spelling.
 
@@ -31,10 +31,10 @@ Released 05 October 2026.
 **Subbanks and tone ranges**
 
 | Subbank suffix | Tone range |
-|---|---|
-| `_G4` | F4–B7 |
-| `_F3` | D#3–E4 |
-| `_B2` | C1–D3 |
+| -------------- | ---------- |
+| `_G4`          | F4–B7      |
+| `_F3`          | D#3–E4     |
+| `_B2`          | C1–D3      |
 
 The RE values match the `character.yaml` subbank suffixes and `tone_ranges` in the packaged bank; the package's `readme.txt` repeats the same pitch/range pairs.
 

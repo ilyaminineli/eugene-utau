@@ -17,10 +17,10 @@ The **subbank suffix** is the alias used by the bank metadata. The **range** is 
 ### Subbanks and tone ranges
 
 | Subbank suffix | Tone range |
-|---|---|
-| `_A4` | G4–B7 |
-| `_A3` | G#3–B7 |
-| `F3` | C1–F#4 |
+| -------------- | ---------- |
+| `_A4`          | G4–B7      |
+| `_A3`          | G#3–B7     |
+| `F3`           | C1–F#4     |
 
 - Optimum BPM: 70–120
 - Genres: dark pop, industrial and experimental
@@ -34,26 +34,26 @@ The **subbank suffix** is the alias used by the bank metadata. The **range** is 
 
 ### Basic information
 
-| Field | Value |
-|---|---|
-| Name | 友人RE (Eugene:RE) |
-| Voice provider | Possum Eugene |
-| Creator / character design | Ilya Minin (Eli) |
-| OTO / technical | eikton |
-| Engine | UTAU / OpenUtau |
-| Language | Japanese |
-| Recording | Japanese CVVC |
-| Encoding | Romaji-encoded |
-| Sample format | 44.1 kHz / 16-bit |
-| Approximate sample size | 500 MB |
+| Field                      | Value              |
+| -------------------------- | ------------------ |
+| Name                       | 友人RE (Eugene:RE) |
+| Voice provider             | Possum Eugene      |
+| Creator / character design | Ilya Minin (Eli)   |
+| OTO / technical            | eikton             |
+| Engine                     | UTAU / OpenUtau    |
+| Language                   | Japanese           |
+| Recording                  | Japanese CVVC      |
+| Encoding                   | Romaji-encoded     |
+| Sample format              | 44.1 kHz / 16-bit  |
+| Approximate sample size    | 500 MB             |
 
 ### Subbanks and tone ranges
 
 | Subbank suffix in `character.yaml` | Tone range |
-|---|---|
-| `_G4` | F4–B7 |
-| `_F3` | D#3–E4 |
-| `_B2` | C1–D3 |
+| ---------------------------------- | ---------- |
+| `_G4`                              | F4–B7      |
+| `_F3`                              | D#3–E4     |
+| `_B2`                              | C1–D3      |
 
 **Source status:** These suffixes and ranges were checked against the RE package's `character.yaml`; the packaged `readme.txt` independently repeats the same three pitch/range pairs. The archive's sample directories use the shorter folder names `G4`, `F3` and `B2`; those directory names are not a replacement for the metadata suffixes shown in the table.
 

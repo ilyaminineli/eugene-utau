@@ -44,10 +44,10 @@ Both generations are Japanese CVVC banks encoded in Romaji. Their subbanks are n
 ### Original 友人
 
 | Subbank suffix | Tone range |
-|---|---|
-| `_A4` | G4–B7 |
-| `_A3` | G#3–B7 |
-| `F3` | C1–F#4 |
+| -------------- | ---------- |
+| `_A4`          | G4–B7      |
+| `_A3`          | G#3–B7     |
+| `F3`           | C1–F#4     |
 
 - **Optimum BPM:** 70–120
 - **Genres:** Dark pop / Industrial / Experimental
@@ -58,10 +58,10 @@ Both generations are Japanese CVVC banks encoded in Romaji. Their subbanks are n
 Released 05 October 2026.
 
 | Subbank suffix | Tone range |
-|---|---|
-| `_G4` | F4–B7 |
-| `_F3` | D#3–E4 |
-| `_B2` | C1–D3 |
+| -------------- | ---------- |
+| `_G4`          | F4–B7      |
+| `_F3`          | D#3–E4     |
+| `_B2`          | C1–D3      |
 
 - **Sample format:** 44.1 kHz / 16-bit
 - **Approximate sample size:** 500 MB

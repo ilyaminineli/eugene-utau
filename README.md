@@ -18,11 +18,11 @@ The original Japanese CVVC voicebank remains available as its own release.
 
 **Subbanks and ranges**
 
-| Subbank / pitch | Range |
-|---|---|
-| `_A4` | G4–B7 |
-| `_A3` | G#3–B7 |
-| `F3` | C1–F#4 |
+| Subbank / pitch | Range  |
+| --------------- | ------ |
+| `_A4`           | G4–B7  |
+| `_A3`           | G#3–B7 |
+| `F3`            | C1–F#4 |
 
 - Recommended tools: TIPS, Moresampler, WORLDLINE-R, wavtool4vcv
 
@@ -36,25 +36,25 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 
 #### RE specifications
 
-| Property | Official value |
-|---|---|
-| Name | 友人RE (Eugene:RE) |
-| Version | v2.0 |
-| Engine | UTAU / OpenUtau |
-| Language | Japanese |
-| Recording | CVVC |
-| Encoding | Romaji-encoded, CVVC aliased |
-| Samples | 44.1kHz / 16-bit |
-| Approx. sample size | ~500MB |
-| Recommended | Moresampler / TIPS / WORLDLINE-R |
+| Property            | Official value                   |
+| ------------------- | -------------------------------- |
+| Name                | 友人RE (Eugene:RE)               |
+| Version             | v2.0                             |
+| Engine              | UTAU / OpenUtau                  |
+| Language            | Japanese                         |
+| Recording           | CVVC                             |
+| Encoding            | Romaji-encoded, CVVC aliased     |
+| Samples             | 44.1kHz / 16-bit                 |
+| Approx. sample size | ~500MB                           |
+| Recommended         | Moresampler / TIPS / WORLDLINE-R |
 
 **Subbanks and ranges**
 
-| Subbank / pitch | Range |
-|---|---|
-| `_G4` | F4–B7 |
-| `_F3` | D#3–E4 |
-| `_B2` | C1–D3 |
+| Subbank / pitch | Range  |
+| --------------- | ------ |
+| `_G4`           | F4–B7  |
+| `_F3`           | D#3–E4 |
+| `_B2`           | C1–D3  |
 
 ## Quick Links
 
