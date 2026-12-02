@@ -34,7 +34,13 @@ async function test(url, label, size, audit) {
     const unnamed = Array.from(document.querySelectorAll("a,button")).filter(e => !((e.innerText || "").trim() || e.getAttribute("aria-label") || e.getAttribute("title") || e.querySelector("img[alt]")?.alt)).map(e => e.outerHTML.slice(0,160));
     const brokenFragments = Array.from(document.querySelectorAll('a[href^="#"]')).map(a => a.hash).filter(h => h.length > 1 && !document.getElementById(decodeURIComponent(h.slice(1))));
     return {
-      title: document.title, lang: document.documentElement.lang, width: document.documentElement.scrollWidth, viewport: innerWidth,
+      title: document.title,
+      description: document.querySelector('meta[name="description"]')?.content || "",
+      canonicalLinks: Array.from(document.querySelectorAll('link[rel="canonical"]')).map(link => link.href),
+      ogUrl: document.querySelector('meta[property="og:url"]')?.content || "",
+      robots: document.querySelector('meta[name="robots"]')?.content || "",
+      hreflangs: Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map(link => ({lang: link.hreflang, href: link.href})),
+      lang: document.documentElement.lang, width: document.documentElement.scrollWidth, viewport: innerWidth,
       h1: document.querySelectorAll("h1").length, main: document.querySelectorAll("main").length, mainVisible: !!main && main.getBoundingClientRect().width > 0,
       skip: skip?.getAttribute("href"), skipTarget: !!(skip?.getAttribute("href") && document.querySelector(skip.getAttribute("href"))),
       languageHref: lang?.getAttribute("href"), missingImages, untitledFrames, unnamed, brokenFragments
@@ -43,6 +49,19 @@ async function test(url, label, size, audit) {
   report.checks.push({ route, viewport: label, status: res?.status(), ...d, resourceErrors: errors, jsErrors });
   if (res?.status() !== 200) fail("http", route, label, res?.status());
   if (!d.title.trim()) fail("title", route, label, "missing title");
+  if (d.description.length < 70 || d.description.length > 180) fail("meta-description", route, label, d.description.length);
+  const currentPath = new URL(url).pathname.slice(new URL(base).pathname.length);
+  const productionCanonical = new URL(currentPath, publishedBase).href;
+  if (d.canonicalLinks.length !== 1 || d.canonicalLinks[0] !== productionCanonical) fail("canonical", route, label, { expected: productionCanonical, actual: d.canonicalLinks });
+  if (d.ogUrl !== productionCanonical) fail("og-url", route, label, { expected: productionCanonical, actual: d.ogUrl });
+  if (d.robots !== "index,follow") fail("robots", route, label, d.robots);
+  const alternates = Object.fromEntries(d.hreflangs.map(item => [item.lang, item.href]));
+  const englishPath = currentPath.replace(/^ja\//, "");
+  const expectedEnglish = new URL(englishPath, publishedBase).href;
+  const expectedJapanese = new URL("ja/" + englishPath, publishedBase).href;
+  if (alternates.en !== expectedEnglish || alternates.ja !== expectedJapanese || alternates["x-default"] !== expectedEnglish || d.hreflangs.length !== 3) {
+    fail("hreflang", route, label, { expectedEnglish, expectedJapanese, actual: d.hreflangs });
+  }
   if (d.h1 !== 1) fail("heading-count", route, label, d.h1);
   if (d.main !== 1 || !d.mainVisible) fail("main-landmark", route, label, { count:d.main, visible:d.mainVisible });
   const expected = new URL(url).pathname.includes("/ja/") ? "ja" : "en";
