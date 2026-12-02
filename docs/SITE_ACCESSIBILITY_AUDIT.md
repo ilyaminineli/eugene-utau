@@ -6,34 +6,39 @@
 ## Findings and changes made
 
 ### Navigation and structure
+
 - Added a visible-on-focus skip link to all 28 pages and a matching `id="main-content"` on each main landmark.
 - Added `aria-current="page"` to the active navigation and voice-generation links. Resource subpages identify Resources as the current section.
 - Added a visually hidden second-level heading where timeline pages previously jumped from `h1` to `h3`.
 - Retained labelled navigation landmarks and the existing single-`h1` page structure.
 
 ### Text alternatives and data tables
+
 - Source review found no `img` element without an `alt` attribute.
 - Embedded YouTube frames have descriptive `title` attributes and lazy loading.
 - Added captions and explicit `scope="row"` / `scope="col"` associations to the 14 specification tables.
 - Checked local page and asset references against the repository tree, plus page-local fragment links. No unresolved local targets were found in the reviewed pages.
 
 ### Keyboard and touch access
+
 - Increased focus indicators to a 3px outline with a contrasting treatment for navigation on its darker background.
 - Added a 44px minimum height to primary navigation and common link controls.
 - Added a dedicated skip-link focus state.
 - Preserved the existing reduced-motion preference support.
 
 ### Colour contrast
+
 The shared text accent and section-heading blue were darkened while retaining the paper/teal palette. Calculated contrast ratios against the two principal paper surfaces are:
 
-| Text colour | On `#fffdf9` | On `#f3ece3` |
-| --- | ---: | ---: |
-| Accent `#99574e` | 5.40:1 | 4.68:1 |
-| Blue `#4f6d8a` | 5.32:1 | 4.61:1 |
+| Text colour      | On `#fffdf9` | On `#f3ece3` |
+| ---------------- | -----------: | -----------: |
+| Accent `#99574e` |       5.40:1 |       4.68:1 |
+| Blue `#4f6d8a`   |       5.32:1 |       4.61:1 |
 
 Both colours now exceed the WCAG AA 4.5:1 threshold for normal text against these surfaces.
 
 ### Japanese reading and typography
+
 - Applied Japanese-specific strict line breaking to reduce punctuation at line starts and ends.
 - Kept normal word-breaking, disabled hyphenation, and enabled proportional Japanese glyph spacing where the selected font supports it.
 - Increased Japanese body line height and slightly reduced excess letter spacing in headings, navigation and labels.
@@ -41,6 +46,7 @@ Both colours now exceed the WCAG AA 4.5:1 threshold for normal text against thes
 - Retained the existing BIZ UDMincho-led visual identity and font fallbacks.
 
 ### Search metadata
+
 - Replaced generic Japanese descriptions with content-specific summaries for all 14 Japanese routes.
 - Updated reciprocal English/Japanese sitemap alternates for all 14 page pairs.
 - Added structured data for the creator, fictional character and both voicebank generations. The records use Schema.org `Person`, `WebSite` and `CreativeWork` types; the fictional character is linked to the voicebank works through `character`.
@@ -53,6 +59,7 @@ Both colours now exceed the WCAG AA 4.5:1 threshold for normal text against thes
 - Checked page-level canonical and hreflang declarations.
 - Reviewed image alternative text, iframe titles, table captions/scopes, active-page semantics, local links and local fragments.
 - Calculated contrast ratios for the revised accent and heading colours.
+
 ## Browser-based accessibility and visual QA — 2 December 2026
 
 The source-level review was followed by a headless Chromium run against a local preview of the QA branch. The run tested the amended HTML and shared styles without deploying it to GitHub Pages.
@@ -73,15 +80,15 @@ The source-level review was followed by a headless Chromium run against a local 
 
 ### Final automated result
 
-| Check | Result |
-| --- | ---: |
-| Routes | 28 |
-| Page / viewport states | 62 |
-| axe scans | 28 |
-| axe violations | 0 |
-| Failed assertions | 0 |
-| Warnings | 0 |
-| Screenshots | 62 |
+| Check                  | Result |
+| ---------------------- | -----: |
+| Routes                 |     28 |
+| Page / viewport states |     62 |
+| axe scans              |     28 |
+| axe violations         |      0 |
+| Failed assertions      |      0 |
+| Warnings               |      0 |
+| Screenshots            |     62 |
 
 The run completed successfully. Screenshots and the JSON / Markdown reports are retained in the GitHub Actions artifact eugene-utau-browser-qa for 14 days.
 

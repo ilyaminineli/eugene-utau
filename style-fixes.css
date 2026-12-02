@@ -180,7 +180,9 @@ main :where(p, li) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Site-wide accessibility and small-screen refinements. */
@@ -277,7 +279,8 @@ html[lang="ja"] button,
 html[lang="ja"] input,
 html[lang="ja"] textarea,
 html[lang="ja"] select {
-  font-family: "BIZ UDMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-family:
+    "BIZ UDMincho", "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   font-feature-settings: "palt" 1;
   font-kerning: normal;
   font-variant-east-asian: proportional-width;
@@ -331,7 +334,6 @@ html[lang="ja"] main .section-lead {
     row-gap: 0.5rem;
   }
 }
-
 
 /* WCAG AA contrast for text on the selected lavender surfaces. */
 .revision.next > b,
