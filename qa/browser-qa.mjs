@@ -14,7 +14,8 @@ function slug(url) {
 }
 
 async function test(url, label, size, audit) {
-  const p = await browser.newPage({ viewport: size, isMobile: label !== "desktop", hasTouch: label !== "desktop" });
+  const context = await browser.newContext({ viewport: size, isMobile: label !== "desktop", hasTouch: label !== "desktop" });
+  const p = await context.newPage();
   const route = slug(url), errors = [], jsErrors = [];
   p.on("response", r => { try { if (new URL(r.url()).origin === new URL(base).origin && r.status() >= 400) errors.push({ url: r.url(), status: r.status() }); } catch {} });
   p.on("pageerror", e => jsErrors.push(e.message));
@@ -52,6 +53,10 @@ async function test(url, label, size, audit) {
   if (errors.length) fail("resource-errors", route, label, errors);
   if (jsErrors.length) fail("javascript-errors", route, label, jsErrors);
 
+  const shot = out + "/" + route + "-" + label + ".png";
+  try { await p.screenshot({ path:shot, fullPage:true, animations:"disabled", timeout:30000 }); report.screenshots.push(shot); }
+  catch (e) { report.warnings.push({ route, viewport:label, error:"screenshot: " + String(e) }); }
+
   await p.keyboard.press("Tab");
   const focus = await p.evaluate(() => ({ href:document.activeElement?.getAttribute?.("href"), outline:getComputedStyle(document.activeElement).outlineStyle, width:getComputedStyle(document.activeElement).outlineWidth }));
   if (focus.href !== "#main-content") fail("first-keyboard-focus", route, label, focus);
@@ -73,10 +78,8 @@ async function test(url, label, size, audit) {
       for (const f of findings) fail("axe-" + f.impact, route, label, { id:f.id, help:f.help, nodes:f.nodes });
     } catch (e) { report.warnings.push({ route, viewport:label, error:"axe: " + String(e) }); }
   }
-  const shot = out + "/" + route + "-" + label + ".png";
-  try { await p.screenshot({ path:shot, fullPage:true, animations:"disabled", timeout:30000 }); report.screenshots.push(shot); }
-  catch (e) { report.warnings.push({ route, viewport:label, error:"screenshot: " + String(e) }); }
   await p.close();
+  await context.close();
 }
 
 let ctx, xml = "", routes = [];
