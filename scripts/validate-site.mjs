@@ -21,13 +21,6 @@ function attrs(tag) {
   }
   return output;
 }
-function meta(html, key, type = "name") {
-  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
-    const a = attrs(tag);
-    if (a[type] === key) return a.content || "";
-  }
-  return "";
-}
 function decodeHtml(value) {
   return String(value ?? "")
     .replace(/&amp;/g, "&")
