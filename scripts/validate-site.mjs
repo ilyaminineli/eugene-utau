@@ -37,7 +37,21 @@ function decodeHtml(value) {
     .replace(/&gt;/g, ">");
 }
 function title(html) {
-  return decodeHtml((html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1]?.replace(/<[^>]*>/g, "").trim() || "");
+  const lower = html.toLowerCase();
+  const start = lower.indexOf("<title");
+  if (start < 0) return "";
+  const openEnd = lower.indexOf(">", start);
+  const closeStart = lower.indexOf("</title>", openEnd + 1);
+  if (openEnd < 0 || closeStart < 0) return "";
+  const value = html.slice(openEnd + 1, closeStart).replace(/<[^>]*>/g, "").trim();
+  return decodeHtml(value);
+}
+function meta(html, key, type = "name") {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const a = attrs(tag);
+    if (a[type] === key) return decodeHtml(a.content || "");
+  }
+  return "";
 }
 function canonicalTags(html) {
   return (html.match(/<link\b[^>]*>/gi) || []).map((tag) => ({ tag, attrs: attrs(tag) }))
