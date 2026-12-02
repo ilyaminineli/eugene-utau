@@ -2,7 +2,8 @@ import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 
-const base = (process.env.BASE_URL || "https://ilyaminineli.github.io/eugene-utau/").replace(/\/?$/, "/");
+const base = (process.env.BASE_URL || "http://127.0.0.1:4173/").replace(/\/?$/, "/");
+const publishedBase = "https://ilyaminineli.github.io/eugene-utau/";
 const out = process.env.QA_OUTPUT || "qa-artifacts";
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -88,7 +89,14 @@ try {
   const sr = await ctx.request.get(new URL("sitemap.xml", base).href, { timeout:30000 });
   if (!sr.ok()) throw new Error("sitemap HTTP " + sr.status());
   xml = await sr.text();
-  routes = [...xml.matchAll(/<loc>\s*(https?:\/\/[^<]+)\s*<\/loc>/g)].map(x=>x[1].trim());
+  const publishedPath = new URL(publishedBase).pathname;
+  routes = [...xml.matchAll(/<loc>\s*(https?:\/\/[^<]+)\s*<\/loc>/g)]
+    .map(x => {
+      const target = new URL(x[1].trim());
+      const relative = target.pathname.startsWith(publishedPath) ? target.pathname.slice(publishedPath.length) : null;
+      return relative === null ? null : new URL(relative, base).href;
+    })
+    .filter(Boolean);
 } catch (e) { fail("sitemap", "sitemap.xml", "n/a", String(e)); }
 finally { if (ctx) await ctx.close(); }
 
