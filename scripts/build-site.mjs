@@ -121,10 +121,12 @@ for (const page of pages) {
     html = setMeta(html, "name", "description", entry.description);
     html = setMeta(html, "name", "author", "Ilya Minin");
     html = setMeta(html, "name", "robots", "index,follow");
+    html = setMeta(html, "property", "og:type", "website");
     html = setMeta(html, "property", "og:site_name", "友人 (Eugene) Voicebank Archive");
     html = setMeta(html, "property", "og:title", entry.title);
     html = setMeta(html, "property", "og:description", entry.description);
     html = setMeta(html, "property", "og:url", canonicalUrl);
+    html = setMeta(html, "name", "twitter:card", "summary_large_image");
     html = setMeta(html, "name", "twitter:title", entry.title);
     html = setMeta(html, "name", "twitter:description", entry.description);
     html = setCanonical(html, canonicalUrl);
