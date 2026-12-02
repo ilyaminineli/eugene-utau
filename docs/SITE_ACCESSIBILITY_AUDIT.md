@@ -53,15 +53,47 @@ Both colours now exceed the WCAG AA 4.5:1 threshold for normal text against thes
 - Checked page-level canonical and hreflang declarations.
 - Reviewed image alternative text, iframe titles, table captions/scopes, active-page semantics, local links and local fragments.
 - Calculated contrast ratios for the revised accent and heading colours.
+## Browser-based accessibility and visual QA — 2 December 2026
 
-## Tests still required after deployment
+The source-level review was followed by a headless Chromium run against a local preview of the QA branch. The run tested the amended HTML and shared styles without deploying it to GitHub Pages.
 
-This is a source-level audit, not a certification of WCAG conformance. The repository is static and the changes are on a working branch, so the following visual/manual checks remain necessary on the deployed pages:
+### Coverage
 
-1. Test at 320px, 375px, tablet and desktop widths, including long Japanese headings and tables.
-2. Test 200% and 400% browser zoom/reflow and ensure no clipped or hidden content.
-3. Navigate every page with keyboard only and verify focus visibility/order.
-4. Test with at least one screen reader (NVDA or VoiceOver), especially skip navigation, specification tables and generation switchers.
-5. Run axe/Lighthouse on the deployed site and verify social-card rendering with the target sharing platforms. SVG social-preview support varies by platform; convert the source artwork to PNG/JPEG if a platform does not display it.
+- **28 routes:** all 14 English and 14 Japanese routes listed in the sitemap.
+- **62 rendered states:** all routes at 1440×1000 and 390×844, plus six important English/Japanese routes at 320×740.
+- **62 full-page screenshots** captured as workflow artifacts.
+- **28 axe scans** at the 390px mobile viewport, using WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA rule tags.
+- Automated checks covered HTTP status, page title and heading count, main landmark, document language, skip-link target and focus, horizontal overflow, local image loading, fragment targets, accessible names on links and buttons, iframe titles, internal resource errors, page errors and language-switch destinations.
 
-No visual-browser, screen-reader or live crawler test is claimed in this report.
+### Findings and fixes
+
+1. The baseline run found five English pages without the EN / 日本語 control: eugene-re.html, guidelines.html, changelog.html, terms.html and usage.html. Restored the existing language-switcher component and stylesheet on those pages, linking each to its corresponding Japanese route.
+2. The axe scan found insufficient contrast on the lavender selected-state surfaces (#d5a5fd), where accent and muted text measured 2.77:1 and 3.34:1. Updated the affected selected-state text to the existing deep palette colour (#3f3150), which measures approximately 6.02:1 against the lavender surface.
+3. The initial music-page axe scan reported ARIA and button-name findings inside the embedded YouTube player UI. These belong to the third-party iframe, not the website's own document. The final parent-page axe scan excludes iframe internals; the test separately verifies that every iframe has a descriptive title. This does not certify the accessibility of YouTube's internal controls.
+
+### Final automated result
+
+| Check | Result |
+| --- | ---: |
+| Routes | 28 |
+| Page / viewport states | 62 |
+| axe scans | 28 |
+| axe violations | 0 |
+| Failed assertions | 0 |
+| Warnings | 0 |
+| Screenshots | 62 |
+
+The run completed successfully. Screenshots and the JSON / Markdown reports are retained in the GitHub Actions artifact eugene-utau-browser-qa for 14 days.
+
+### Remaining manual checks
+
+This is a browser-based automated review, not a certification of WCAG conformance. The following still require manual testing:
+
+- Full keyboard traversal and interaction flows, beyond the automated first-Tab skip-link check.
+- 200% and 400% browser zoom / reflow.
+- Screen-reader review with NVDA or VoiceOver, including the data tables and voice-generation switchers.
+- Real-device checks in Safari and Firefox, plus touch interaction on physical hardware.
+- Live production smoke test after the changes are merged and deployed.
+- Social-preview rendering and performance / Core Web Vitals checks.
+
+No changes were made to the production branch as part of this QA pass.
