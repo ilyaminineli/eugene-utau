@@ -28,8 +28,16 @@ function meta(html, key, type = "name") {
   }
   return "";
 }
+function decodeHtml(value) {
+  return String(value ?? "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
 function title(html) {
-  return (html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1]?.replace(/<[^>]*>/g, "").trim() || "";
+  return decodeHtml((html.match(/<title\\b[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1]?.replace(/<[^>]*>/g, "").trim() || "");
 }
 function canonicalTags(html) {
   return (html.match(/<link\b[^>]*>/gi) || []).map((tag) => ({ tag, attrs: attrs(tag) }))
