@@ -30,13 +30,14 @@ async function test(url, label, size, audit) {
   const d = await p.evaluate(() => {
     const main = document.querySelector("main"), skip = document.querySelector(".skip-link"), lang = document.querySelector("a.language-switcher");
     const missingImages = Array.from(document.images).filter(i => { try { return new URL(i.src).origin === location.origin && !(i.complete && i.naturalWidth > 0); } catch { return false; } }).map(i => i.src);
+    const untitledFrames = Array.from(document.querySelectorAll("iframe")).filter(frame => !(frame.getAttribute("title") || "").trim()).map(frame => frame.src || frame.outerHTML.slice(0,160));
     const unnamed = Array.from(document.querySelectorAll("a,button")).filter(e => !((e.innerText || "").trim() || e.getAttribute("aria-label") || e.getAttribute("title") || e.querySelector("img[alt]")?.alt)).map(e => e.outerHTML.slice(0,160));
     const brokenFragments = Array.from(document.querySelectorAll('a[href^="#"]')).map(a => a.hash).filter(h => h.length > 1 && !document.getElementById(decodeURIComponent(h.slice(1))));
     return {
       title: document.title, lang: document.documentElement.lang, width: document.documentElement.scrollWidth, viewport: innerWidth,
       h1: document.querySelectorAll("h1").length, main: document.querySelectorAll("main").length, mainVisible: !!main && main.getBoundingClientRect().width > 0,
       skip: skip?.getAttribute("href"), skipTarget: !!(skip?.getAttribute("href") && document.querySelector(skip.getAttribute("href"))),
-      languageHref: lang?.getAttribute("href"), missingImages, unnamed, brokenFragments
+      languageHref: lang?.getAttribute("href"), missingImages, untitledFrames, unnamed, brokenFragments
     };
   });
   report.checks.push({ route, viewport: label, status: res?.status(), ...d, resourceErrors: errors, jsErrors });
@@ -49,6 +50,7 @@ async function test(url, label, size, audit) {
   if (d.skip !== "#main-content" || !d.skipTarget) fail("skip-link", route, label, { href:d.skip, target:d.skipTarget });
   if (d.width > size.width + 1) fail("horizontal-overflow", route, label, { doc:d.width, viewport:size.width });
   if (d.missingImages.length) fail("broken-local-images", route, label, d.missingImages);
+  if (d.untitledFrames.length) fail("untitled-iframe", route, label, d.untitledFrames);
   if (d.unnamed.length) fail("unnamed-interactive", route, label, d.unnamed);
   if (d.brokenFragments.length) fail("broken-fragments", route, label, d.brokenFragments);
   if (errors.length) fail("resource-errors", route, label, errors);
@@ -73,7 +75,7 @@ async function test(url, label, size, audit) {
 
   if (audit) {
     try {
-      const result = await new AxeBuilder({ page:p }).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
+      const result = await new AxeBuilder({ page:p }).exclude("iframe").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]).analyze();
       const findings = result.violations.map(v => ({ id:v.id, impact:v.impact, help:v.help, nodes:v.nodes.slice(0,10).map(n=>({target:n.target, summary:n.failureSummary})) }));
       report.axe.push({ route, viewport:label, findings });
       for (const f of findings) fail("axe-" + f.impact, route, label, { id:f.id, help:f.help, nodes:f.nodes });
@@ -119,6 +121,7 @@ const lines = [
   "- Routes: " + routes.length,
   "- Page/viewport checks: " + report.checks.length,
   "- axe scans: " + report.axe.length,
+  "- Note: external iframe contents (e.g. YouTube player UI) are excluded from axe; iframe title attributes are checked separately.",
   "- axe violations: " + report.axeViolationCount,
   "- failures: " + report.failures.length,
   "- screenshots: " + report.screenshots.length,
