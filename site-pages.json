@@ -1,0 +1,204 @@
+{
+  "site": "Eugene UTAU Voicebank Archive",
+  "baseUrl": "https://ilyaminineli.github.io/eugene-utau/",
+  "defaultLanguage": "en",
+  "generatedFrom": "public bilingual page manifest",
+  "pages": [
+    {
+      "id": "home",
+      "public": true,
+      "en": {
+        "path": "index.html",
+        "title": "友人 (Eugene) — Official UTAU Voicebank Archive",
+        "description": "Official Eugene UTAU archive: meet the 友人 character, compare the original and 友人RE voicebanks, listen to featured songs, and find downloads and documentation."
+      },
+      "ja": {
+        "path": "ja/index.html",
+        "title": "友人 (Eugene) — ボイスバンク・プロジェクト",
+        "description": "友人（Eugene）の公式プロジェクトアーカイブ。日本語CVVCのオリジナル音源と第2世代「友人RE」の配布、キャラクター設定、参加楽曲、試聴、制作資料を掲載しています。"
+      }
+    },
+    {
+      "id": "lineup",
+      "public": true,
+      "en": {
+        "path": "info.html",
+        "title": "友人 — Voicebank Lineup & Generations | Eugene UTAU",
+        "description": "Compare the original 友人 voicebank and 友人RE generation, including recording approach, subbanks, pitch ranges, versions and official release links."
+      },
+      "ja": {
+        "path": "ja/info.html",
+        "title": "友人 — ボイスバンク・ラインナップ",
+        "description": "友人（Eugene）UTAUボイスバンクのラインナップ。オリジナル版と第2世代「友人RE」の録音形式、サブバンク、音域、バージョン、配布先を比較できます。"
+      }
+    },
+    {
+      "id": "eugene",
+      "public": true,
+      "en": {
+        "path": "eugene.html",
+        "title": "友人 — Original Character & CVVC Voicebank | Eugene",
+        "description": "Meet 友人 (Eugene), the original Japanese CVVC UTAU voicebank: character profile, voice qualities, recording background, specifications, samples and downloads."
+      },
+      "ja": {
+        "path": "ja/eugene.html",
+        "title": "友人 — キャラクターと音声",
+        "description": "UTAUキャラクター「友人（Eugene）」のプロフィールとオリジナル日本語CVVC音源の紹介。キャラクター設定、声の特徴、音域、制作背景、関連作品と配布先をまとめています。"
+      }
+    },
+    {
+      "id": "eugene-re",
+      "public": true,
+      "en": {
+        "path": "eugene-re.html",
+        "title": "友人RE — Second-Generation CVVC Voicebank | Eugene",
+        "description": "Discover 友人RE (Eugene:RE) v2.0, the second-generation Japanese CVVC voicebank, with expanded phonetics, expressive samples, technical details and downloads."
+      },
+      "ja": {
+        "path": "ja/eugene-re.html",
+        "title": "友人RE — 第2世代CVVC音源",
+        "description": "友人RE（Eugene:RE）v2.0の紹介と配布ページ。日本語CVVCの追加発音、ブレス、ボーカルフライ、ざらついた声や笑い・泣き声などの表現サンプル、サブバンク、音域、公開先を掲載しています。"
+      }
+    },
+    {
+      "id": "history",
+      "public": true,
+      "en": {
+        "path": "history.html",
+        "title": "友人 — Voicebank Development & Revision History",
+        "description": "Follow the development of 友人 from preserved voice recordings and the original CVVC release to 友人RE, with revision dates and production notes."
+      },
+      "ja": {
+        "path": "ja/history.html",
+        "title": "友人 — 履歴と改訂",
+        "description": "友人（Eugene）ボイスバンクの制作・改訂履歴。保存音声をもとにした初期制作、オリジナル版の公開、友人REの追加録音、技術作業と2026年10月の公開を時系列で記録しています。"
+      }
+    },
+    {
+      "id": "music",
+      "public": true,
+      "en": {
+        "path": "music.html",
+        "title": "友人 — Music, Songs & Featured Works | Eugene",
+        "description": "Listen to songs and audiovisual works featuring 友人 and 友人RE, including しあわせがこわい, まだ笑える, Gonshan and The Mountain Remembers."
+      },
+      "ja": {
+        "path": "ja/music.html",
+        "title": "友人 — 音楽と作品",
+        "description": "友人（Eugene）と友人REが参加した楽曲・映像作品のアーカイブ。「しあわせがこわい」「まだ笑える」「Gonshan」「山は覚えている」などの作品と公開元へのリンクを掲載しています。"
+      }
+    },
+    {
+      "id": "resources",
+      "public": true,
+      "en": {
+        "path": "resources.html",
+        "title": "友人 — Project Resources & Documentation",
+        "description": "Find the 友人 project manual, voicebank specifications, usage guidance, terms, release notes and supporting documents for UTAU and OpenUtau users."
+      },
+      "ja": {
+        "path": "ja/resources.html",
+        "title": "友人 — リソースと資料",
+        "description": "友人（Eugene）UTAUプロジェクトの資料集。CVVCの技術仕様、UTAU／OpenUtauでの使い方、利用規約、世代別の制作履歴、推奨ツールを確認できます。"
+      }
+    },
+    {
+      "id": "download",
+      "public": true,
+      "en": {
+        "path": "download.html",
+        "title": "Download 友人 & 友人RE Voicebanks | Eugene UTAU",
+        "description": "Download the original 友人 Japanese CVVC voicebank and 友人RE v2.0, with official GitHub Releases and BowlRoll links, versions and installation resources."
+      },
+      "ja": {
+        "path": "ja/download.html",
+        "title": "友人 — 音源ダウンロード",
+        "description": "友人（Eugene）のオリジナル日本語CVVC音源と、第2世代「友人RE v2.0」のダウンロード案内。GitHub ReleasesとBowlRollの配布先、各世代の音域、形式、導入資料を掲載しています。"
+      }
+    },
+    {
+      "id": "technical",
+      "public": true,
+      "en": {
+        "path": "technical.html",
+        "title": "友人 — UTAU / OpenUtau Technical Specifications",
+        "description": "Review technical details for both 友人 generations: CVVC recording, supported UTAU engines, subbank structure, pitch ranges, encoding and suggested use."
+      },
+      "ja": {
+        "path": "ja/technical.html",
+        "title": "友人 — 技術仕様",
+        "description": "友人と友人RE、2世代の日本語CVVC UTAUボイスバンク技術仕様。UTAU／OpenUtau対応、Romajiエンコード、サブバンク、音域、推奨テンポなどを表で確認できます。"
+      }
+    },
+    {
+      "id": "terms",
+      "public": true,
+      "en": {
+        "path": "terms.html",
+        "title": "友人 — Voicebank & Character Terms of Use",
+        "description": "Read the 友人 voicebank and character terms covering credit, commercial use, sensitive themes, redistribution, derivative works and restricted uses."
+      },
+      "ja": {
+        "path": "ja/terms.html",
+        "title": "友人 — 利用規約",
+        "description": "友人（Eugene）ボイスバンクとキャラクターの利用規約。非商用・商用利用、許可が必要な表現、二次創作、クレジット表記、禁止事項について説明します。"
+      }
+    },
+    {
+      "id": "contact",
+      "public": true,
+      "en": {
+        "path": "contact.html",
+        "title": "Contact the 友人 (Eugene) UTAU Project",
+        "description": "Contact Ilya Minin and the 友人 project contributors about permissions, technical support, voicebank corrections, collaborations and release questions."
+      },
+      "ja": {
+        "path": "ja/contact.html",
+        "title": "友人 — お問い合わせ",
+        "description": "友人（Eugene）プロジェクトの連絡先。制作者Ilya Minin、OTO・技術担当、友人REのベースモデル開発チームへの窓口と、許可・商用利用・技術相談・共同制作に関する案内を掲載しています。"
+      }
+    },
+    {
+      "id": "guidelines",
+      "public": true,
+      "en": {
+        "path": "guidelines.html",
+        "title": "友人 — Voicebank & Character Guidelines",
+        "description": "Guidance for using 友人 and 友人RE in songs, videos and derivative works, including attribution, character presentation and when to request permission."
+      },
+      "ja": {
+        "path": "ja/guidelines.html",
+        "title": "友人 — 利用ガイドライン",
+        "description": "友人（Eugene）ボイスバンクとキャラクターを使う際のガイドライン。非商用・商用利用、表現内容ごとの許可、キャラクター利用、クレジット、詳しい利用規約と導入ガイドを案内します。"
+      }
+    },
+    {
+      "id": "changelog",
+      "public": true,
+      "en": {
+        "path": "changelog.html",
+        "title": "友人 — Project & Voicebank Changelog",
+        "description": "A dated record of updates to the 友人 website, voicebanks and documentation, including the release history and 友人RE v2.0 development."
+      },
+      "ja": {
+        "path": "ja/changelog.html",
+        "title": "友人 — 変更履歴",
+        "description": "友人（Eugene）ボイスバンクとウェブアーカイブの変更履歴。世代別ページ、技術・利用資料、音楽アーカイブ、友人REの録音・制作・2026年10月の公開を時系列でまとめています。"
+      }
+    },
+    {
+      "id": "usage",
+      "public": true,
+      "en": {
+        "path": "usage.html",
+        "title": "Using 友人 in UTAU & OpenUtau | Usage Guide",
+        "description": "Learn how to install and use the 友人 Japanese CVVC voicebanks in UTAU or OpenUtau, with notes on phonemes, resamplers, ranges, tempo and tuning."
+      },
+      "ja": {
+        "path": "ja/usage.html",
+        "title": "友人 — UTAU／OpenUtau使い方ガイド",
+        "description": "友人の日本語CVVC音源をUTAU／OpenUtauで使うためのガイド。インストール後の基本設定、推奨リサンプラー、音域とテンポ、音素のつながりを確認する手順を紹介します。"
+      }
+    }
+  ]
+}

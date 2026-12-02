@@ -1,0 +1,66 @@
+name: Browser accessibility and visual QA
+
+on:
+  push:
+    branches:
+      - qa/browser-accessibility-visual-2026-12-02
+    paths:
+      - "qa/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "qa/**"
+      - ".github/workflows/browser-qa.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chromium-qa:
+    name: Chromium desktop and mobile audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install browser test dependencies
+        run: |
+          npm init -y
+          npm install --no-save --no-package-lock playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve current branch preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/eugene-qa-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/eugene-qa-http.log
+          exit 1
+
+      - name: Test current branch in Chromium
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+          QA_OUTPUT: qa-artifacts
+        run: node qa/browser-qa.mjs
+
+      - name: Upload screenshots and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eugene-utau-browser-qa
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14

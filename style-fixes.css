@@ -331,3 +331,13 @@ html[lang="ja"] main .section-lead {
     row-gap: 0.5rem;
   }
 }
+
+
+/* WCAG AA contrast for text on the selected lavender surfaces. */
+.revision.next > b,
+.revision.next > span,
+.family-tab.active > strong,
+.family-tab.active > span,
+.contact-card .contact-info h3 {
+  color: var(--deep);
+}

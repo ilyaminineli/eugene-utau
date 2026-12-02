@@ -1,0 +1,78 @@
+name: Eugene site build, metadata and browser QA
+
+on:
+  push:
+    branches:
+      - main
+      - qa/browser-accessibility-visual-2026-12-02
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eugene-site-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-validate-browser:
+    name: Build, link validation and Chromium accessibility QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate page metadata, canonicals and sitemap
+        run: npm run build
+
+      - name: Commit generated site output on review branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/qa/browser-accessibility-visual-2026-12-02'
+        run: |
+          git add -- index.html *.html ja sitemap.xml robots.txt
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build: generate bilingual page metadata and sitemap [skip ci]"
+            git push
+          fi
+
+      - name: Validate page metadata, internal links and sitemap
+        run: npm run validate
+
+      - name: Install Chromium and axe
+        run: |
+          npm install --no-save --no-package-lock playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve built site preview
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/eugene-site-preview.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/eugene-site-preview.log
+          exit 1
+
+      - name: Run desktop, mobile and axe browser tests
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+          QA_OUTPUT: qa-artifacts
+        run: node qa/browser-qa.mjs
+
+      - name: Upload browser screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eugene-utau-complete-site-qa
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
