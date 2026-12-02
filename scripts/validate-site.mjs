@@ -88,9 +88,9 @@ for (const language of ["en", "ja"]) {
 
     const expectedRobots = "index,follow";
     if (meta(html, "robots") !== expectedRobots) addError(file + ": robots directive must be " + expectedRobots);
-    if (meta(html, "property:og:title", "property") !== entry.title) addError(file + ": og:title does not match page title.");
-    if (meta(html, "property:og:description", "property") !== entry.description) addError(file + ": og:description does not match page description.");
-    if (meta(html, "property:og:url", "property") !== expectedUrl) addError(file + ": og:url does not match canonical.");
+    if (meta(html, "og:title", "property") !== entry.title) addError(file + ": og:title does not match page title.");
+    if (meta(html, "og:description", "property") !== entry.description) addError(file + ": og:description does not match page description.");
+    if (meta(html, "og:url", "property") !== expectedUrl) addError(file + ": og:url does not match canonical.");
     if (meta(html, "twitter:title") !== entry.title) addError(file + ": twitter:title does not match page title.");
     if (meta(html, "twitter:description") !== entry.description) addError(file + ": twitter:description does not match page description.");
     if (!meta(html, "twitter:card")) addError(file + ": missing twitter:card.");
