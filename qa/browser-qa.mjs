@@ -6,7 +6,38 @@ const base = (process.env.BASE_URL || "http://127.0.0.1:4173/").replace(
   /\/?$/,
   "/",
 );
-const publishedBase = "https://ilyaminineli.github.io/eugene-utau/";
+const manifest = JSON.parse(
+  await fs.readFile(new URL("../site-pages.json", import.meta.url), "utf8"),
+);
+const publishedBase = manifest.baseUrl.endsWith("/")
+  ? manifest.baseUrl
+  : manifest.baseUrl + "/";
+if (new URL(publishedBase).protocol !== "https:") {
+  throw new Error("site-pages.json must provide the HTTPS production base URL.");
+}
+const publicRoutes = (manifest.pages || [])
+  .filter((page) => page.public !== false)
+  .flatMap((page) =>
+    ["en", "ja"].map((language) => {
+      const entry = page[language];
+      if (!entry?.path) {
+        throw new Error(page.id + ": missing public " + language + " route.");
+      }
+      const routePath = entry.path.replace(/(^|\/)index\.html$/, "$1");
+      return {
+        language,
+        path: entry.path,
+        publishedUrl: new URL(routePath, publishedBase).href,
+        localUrl: new URL(routePath, base).href,
+      };
+    }),
+  );
+if (
+  !publicRoutes.length ||
+  new Set(publicRoutes.map((route) => route.publishedUrl)).size !== publicRoutes.length
+) {
+  throw new Error("site-pages.json must contain unique public route URLs.");
+}
 const out = process.env.QA_OUTPUT || "qa-artifacts";
 await fs.mkdir(out, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -43,7 +74,9 @@ async function test(url, label, size, audit) {
   const p = await context.newPage();
   const route = slug(url),
     errors = [],
-    jsErrors = [];
+    jsErrors = [],
+    consoleErrors = [],
+    failedRequests = [];
   p.on("response", (r) => {
     try {
       if (new URL(r.url()).origin === new URL(base).origin && r.status() >= 400)
@@ -51,6 +84,30 @@ async function test(url, label, size, audit) {
     } catch {}
   });
   p.on("pageerror", (e) => jsErrors.push(e.message));
+  p.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const location = message.location();
+    try {
+      if (
+        !location.url ||
+        new URL(location.url).origin === new URL(base).origin
+      ) {
+        consoleErrors.push({ text: message.text(), location });
+      }
+    } catch {
+      consoleErrors.push({ text: message.text(), location });
+    }
+  });
+  p.on("requestfailed", (request) => {
+    try {
+      if (new URL(request.url()).origin === new URL(base).origin) {
+        failedRequests.push({
+          url: request.url(),
+          failure: request.failure()?.errorText || "request failed",
+        });
+      }
+    } catch {}
+  });
   let res;
   try {
     res = await p.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
@@ -143,6 +200,8 @@ async function test(url, label, size, audit) {
     ...d,
     resourceErrors: errors,
     jsErrors,
+    consoleErrors,
+    failedRequests,
   });
   if (res?.status() !== 200) fail("http", route, label, res?.status());
   if (!d.title.trim()) fail("title", route, label, "missing title");
@@ -209,6 +268,8 @@ async function test(url, label, size, audit) {
     fail("broken-fragments", route, label, d.brokenFragments);
   if (errors.length) fail("resource-errors", route, label, errors);
   if (jsErrors.length) fail("javascript-errors", route, label, jsErrors);
+  if (consoleErrors.length) fail("console-errors", route, label, consoleErrors);
+  if (failedRequests.length) fail("failed-requests", route, label, failedRequests);
 
   const shot = out + "/" + route + "-" + label + ".png";
   try {
@@ -298,16 +359,25 @@ try {
   });
   if (!sr.ok()) throw new Error("sitemap HTTP " + sr.status());
   xml = await sr.text();
-  const publishedPath = new URL(publishedBase).pathname;
-  routes = [...xml.matchAll(/<loc>\s*(https?:\/\/[^<]+)\s*<\/loc>/g)]
-    .map((x) => {
-      const target = new URL(x[1].trim());
-      const relative = target.pathname.startsWith(publishedPath)
-        ? target.pathname.slice(publishedPath.length)
-        : null;
-      return relative === null ? null : new URL(relative, base).href;
-    })
-    .filter(Boolean);
+  const sitemapUrls = [...xml.matchAll(/<loc>\s*(https?:\/\/[^<]+)\s*<\/loc>/g)].map(
+    (match) => match[1].trim(),
+  );
+  const sitemapSet = new Set(sitemapUrls);
+  if (sitemapSet.size !== sitemapUrls.length) {
+    fail("sitemap-duplicates", "sitemap.xml", "n/a", "duplicate <loc> URLs found");
+  }
+  const expectedSet = new Set(publicRoutes.map((route) => route.publishedUrl));
+  for (const expectedUrl of expectedSet) {
+    if (!sitemapSet.has(expectedUrl)) {
+      fail("sitemap-missing-route", "sitemap.xml", "n/a", expectedUrl);
+    }
+  }
+  for (const actualUrl of sitemapSet) {
+    if (!expectedSet.has(actualUrl)) {
+      fail("sitemap-unmanifested-route", "sitemap.xml", "n/a", actualUrl);
+    }
+  }
+  routes = publicRoutes.map((route) => route.localUrl);
 } catch (e) {
   fail("sitemap", "sitemap.xml", "n/a", String(e));
 } finally {
@@ -316,9 +386,9 @@ try {
 
 routes = [...new Set(routes)].filter((x) => x.startsWith(base)).sort();
 report.routes = routes;
-if (routes.length !== 28)
+if (routes.length !== publicRoutes.length)
   fail("route-inventory", "sitemap.xml", "n/a", {
-    expected: 28,
+    expected: publicRoutes.length,
     actual: routes.length,
   });
 for (const url of routes) {

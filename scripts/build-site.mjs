@@ -8,6 +8,19 @@ const manifest = JSON.parse(await fs.readFile(MANIFEST_PATH, "utf8"));
 const BASE_URL = manifest.baseUrl.endsWith("/")
   ? manifest.baseUrl
   : manifest.baseUrl + "/";
+const productionBase = new URL(BASE_URL);
+if (
+  productionBase.protocol !== "https:" ||
+  productionBase.username ||
+  productionBase.password ||
+  productionBase.search ||
+  productionBase.hash
+) {
+  throw new Error(
+    "site-pages.json baseUrl must be an absolute HTTPS production URL without credentials, query parameters or a fragment: " +
+      BASE_URL,
+  );
+}
 const pages = (manifest.pages || []).filter((page) => page.public !== false);
 
 function escapeHTML(value) {
@@ -44,6 +57,34 @@ function readAttributes(tag) {
     attributes[match[1].toLowerCase()] = match[2] ?? match[3] ?? "";
   }
   return attributes;
+}
+function getMeta(html, attribute, key) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const attributes = readAttributes(tag);
+    if (attributes[attribute] === key) return attributes.content || "";
+  }
+  return "";
+}
+function describeSocialImage(source, language) {
+  if (!source) return "";
+  let imagePath = source;
+  try {
+    imagePath = decodeURIComponent(new URL(source, BASE_URL).pathname);
+  } catch {
+    // Keep the original source string for the conservative filename check.
+  }
+  const assetPath = imagePath.split("/assets/").pop() || imagePath;
+  const isReGeneration = /友人RE|eugene(?:[-_:]?re)/i.test(assetPath);
+  const isOriginalGeneration = /友人|eugene/i.test(assetPath);
+  if (!isReGeneration && !isOriginalGeneration) return "";
+  if (language === "ja") {
+    return isReGeneration
+      ? "友人REの公式キャラクターイラスト"
+      : "友人の公式キャラクターイラスト";
+  }
+  return isReGeneration
+    ? "Official character artwork of 友人RE"
+    : "Official character artwork of 友人";
 }
 function insertBeforeHeadEnd(html, fragment) {
   const index = html.toLowerCase().lastIndexOf("</head>");
@@ -194,6 +235,19 @@ for (const page of pages) {
     html = setMeta(html, "name", "twitter:card", "summary_large_image");
     html = setMeta(html, "name", "twitter:title", entry.title);
     html = setMeta(html, "name", "twitter:description", entry.description);
+    const ogImage = getMeta(html, "property", "og:image");
+    const twitterImage = getMeta(html, "name", "twitter:image");
+    const ogImageAlt = describeSocialImage(ogImage, language);
+    const twitterImageAlt = describeSocialImage(twitterImage, language);
+    if (ogImageAlt && !getMeta(html, "property", "og:image:alt")) {
+      html = setMeta(html, "property", "og:image:alt", ogImageAlt);
+    }
+    if (
+      twitterImageAlt &&
+      !getMeta(html, "name", "twitter:image:alt")
+    ) {
+      html = setMeta(html, "name", "twitter:image:alt", twitterImageAlt);
+    }
     html = setCanonical(html, canonicalUrl);
     html = setAlternates(html, englishUrl, japaneseUrl);
     await fs.writeFile(absolutePath, html, "utf8");
