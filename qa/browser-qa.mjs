@@ -392,8 +392,9 @@ if (routes.length !== publicRoutes.length)
     actual: routes.length,
   });
 for (const url of routes) {
-  await test(url, "desktop", { width: 1440, height: 1000 }, false);
+  await test(url, "desktop", { width: 1440, height: 900 }, false);
   await test(url, "mobile-390", { width: 390, height: 844 }, true);
+  await test(url, "mobile-360", { width: 360, height: 800 }, false);
   const shortPath = new URL(url).pathname.replace(new URL(base).pathname, "/");
   if (
     [
