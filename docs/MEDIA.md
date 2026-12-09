@@ -32,9 +32,7 @@ The video description frames laughter as the narrator's way of surviving. The ly
 - **Voices:** タキスマナ (Takismana) + 友人 (Eugene)
 - **Based on:** Kitahara Hakushū's Higanbana (曼珠沙華), from the 1911 poetry collection *Omoide* (思ひ出)
 - **Video:** [YouTube](https://youtu.be/0SrTzStv-j4)
-- **Credits noted in the release post:** Visual materials, tuning and mastering — Ilya Minin (Eli)
-
-The video description identifies Takismana and Eugene as the voicebanks and describes an experimental visual-music piece with an In-Sen pentatonic score and digital-collage imagery. Its story follows a father who returns to his daughter's grave to gather red spider lilies; her spirit speaks through the flowers.
+The video description identifies Takismana and Eugene as the voicebanks and describes an experimental visual-music piece with an In-Sen pentatonic score and digital-collage imagery. It is based on Kitahara Hakushū's Higanbana (曼珠沙華), published in the 1911 poetry collection *Omoide* (思ひ出). Its story follows a father who returns to his daughter's grave to gather red spider lilies; her spirit speaks through the flowers.
 
 ### 山は覚えている (The Mountain Remembers)
 
@@ -47,6 +45,6 @@ The video description says the film was made from places visited around Mount Fu
 
 ## Archive scope
 
-The Japanese Wellerman cover using Takismana and Akane Iirai is not listed here because its published credits do not include Eugene. Unidentified clips are also excluded until their titles and credits can be checked.
+Entries are included when a published source identifies 友人 or 友人RE among the participating voicebanks. Items whose titles, dates or credits cannot be checked against a source are left out until that information is available.
 
 For each new entry, record the title, publication date, participating voicebanks, Eugene's role, source link and available credits.
