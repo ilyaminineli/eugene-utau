@@ -109,7 +109,7 @@ For the RE bank, the suffixes and tone ranges above match its packaged `characte
 
 ## Terms of Use
 
-- **R-18 Content:** Allowed for violence/horror/dark themes; explicit content requires permission.
+- **R-18 Content:** Allowed for violence/horror/dark themes; explicit sexual content requires permission.
 - **Commercial Use (Voicebank):** Free non-commercial; contact creator for commercial.
 - **Commercial Use (Character):** Merchandise/logos require permission from creator and illustrator.
 - **Derivatives:** Terms apply unless separate rules are provided. Contact via social links for updates.
