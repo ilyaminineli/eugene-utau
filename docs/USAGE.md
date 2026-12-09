@@ -15,6 +15,8 @@
 - Optimum BPM: 70–120
 - Recommended resamplers/tools: TIPS, Moresampler, WORLDLINE-R, wavtool4vcv
 
+The creator-confirmed original-bank mapping records the third suffix as `F3`, while the GitHub release summary lists `_F3`. The original package metadata is not tracked here, so the packaged alias has not been independently verified. See `VOICEBANK.md` for the source note before changing that spelling.
+
 See `VOICEBANK.md` for the complete specification and expression notes.
 
 ## Basic workflow
