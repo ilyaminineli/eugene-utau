@@ -111,7 +111,7 @@ for (const page of pages) {
     const expectedUrl = publicUrl(file);
     const html = await read(file);
     for (const match of html.matchAll(
-      /<script[^>]*type=["']application/ld+json["'][^>]*>([sS]*?)</script>/gi,
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
     )) {
       try {
         const parsed = JSON.parse(match[1].trim());
