@@ -32,7 +32,7 @@ The video description frames laughter as the narrator's way of surviving. The ly
 - **Voices:** タキスマナ (Takismana) + 友人 (Eugene)
 - **Based on:** Kitahara Hakushū's Higanbana (曼珠沙華), from the 1911 poetry collection *Omoide* (思ひ出)
 - **Video:** [YouTube](https://youtu.be/0SrTzStv-j4)
-The video description identifies Takismana and Eugene as the voicebanks and describes an experimental visual-music piece with an In-Sen pentatonic score and digital-collage imagery. It is based on Kitahara Hakushū's Higanbana (曼珠沙華), published in the 1911 poetry collection *Omoide* (思ひ出). Its story follows a father who returns to his daughter's grave to gather red spider lilies; her spirit speaks through the flowers.
+The video description presents an experimental visual-music piece based on Kitahara Hakushū's “Higanbana” (曼珠沙華), published in the 1911 poetry collection *Omoide* (思ひ出). The score uses an In-Sen pentatonic scale, and the visuals use digital collage. The story follows a father who returns to his daughter's grave to gather red spider lilies; her spirit speaks through the flowers. Takismana and Eugene are the credited voicebanks.
 
 ### 山は覚えている (The Mountain Remembers)
 
