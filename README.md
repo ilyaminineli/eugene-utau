@@ -1,10 +1,10 @@
 # 友人 (Eugene) / 友人RE — Japanese UTAU Voicebanks
 
-Official repository for **友人 (Eugene)** and **友人RE (Eugene:RE)** by **Ilya Minin (Eli)**.
+Repository for **友人 (Eugene)** and **友人RE (Eugene:RE)** by **Ilya Minin (Eli)**.
 
 > **The Friend You Hear Differently.**
 
-This repository contains the original 友人 voicebank and its later recording, 友人RE. Both generations remain available as separate releases.
+The repository contains two Japanese CVVC recordings of the same character: the original 友人 voicebank and the later 友人RE release. Both remain available separately.
 
 ## Voicebank Line
 
@@ -32,7 +32,7 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 
 **Version v2.0 · Released 05 October 2026**
 
-友人RE is the second recording generation of the same character. It adds phonetic material and samples for breath, vocal fry, rougher textures and non-standard vocal sounds. The original bank remains unchanged and available separately.
+友人RE is the second recording of the same character. It adds phonetic material, breath and vocal-fry samples, rougher textures and non-speech vocal sounds. The original bank remains available as a separate release.
 
 #### RE specifications
 
@@ -86,7 +86,7 @@ See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).
 
 For 友人RE, start with **Moresampler** or **TIPS**. WORLDLINE-R is also recommended.
 
-The bank is suited to intimate, melancholic, lyrical, dark pop, industrial and experimental material.
+The bank is listed for dark pop, industrial and experimental material, including melancholic and lyrical arrangements.
 
 ## Terms of Use
 
