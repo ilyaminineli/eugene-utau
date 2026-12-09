@@ -10,12 +10,12 @@
       "en": {
         "path": "index.html",
         "title": "友人 (Eugene) — Official UTAU Voicebank Archive",
-        "description": "Official Eugene UTAU archive: meet the 友人 character, compare the original and 友人RE voicebanks, listen to featured songs, and find downloads and documentation."
+        "description": "Official 友人 (Eugene) UTAU archive. Compare the original Japanese CVVC voicebank with 友人RE, listen to featured tracks, and find downloads and documentation."
       },
       "ja": {
         "path": "ja/index.html",
         "title": "友人 (Eugene) — ボイスバンク・プロジェクト",
-        "description": "友人（Eugene）の公式プロジェクトアーカイブ。日本語CVVCのオリジナル音源と第2世代「友人RE」の配布、キャラクター設定、参加楽曲、試聴、制作資料を掲載しています。"
+        "description": "友人（Eugene）の公式UTAUアーカイブです。オリジナル日本語CVVC音源と友人RE、参加楽曲、試聴、ダウンロード、制作資料を掲載しています。"
       }
     },
     {
@@ -38,12 +38,12 @@
       "en": {
         "path": "eugene.html",
         "title": "友人 — Original Character & CVVC Voicebank | Eugene",
-        "description": "Meet 友人 (Eugene), the original Japanese CVVC UTAU voicebank: character profile, voice qualities, recording background, specifications, samples and downloads."
+        "description": "Profile of 友人 (Eugene), the original Japanese CVVC UTAU voicebank, with character details, voice notes, specifications, samples and download links."
       },
       "ja": {
         "path": "ja/eugene.html",
         "title": "友人 — キャラクターと音声",
-        "description": "UTAUキャラクター「友人（Eugene）」のプロフィールとオリジナル日本語CVVC音源の紹介。キャラクター設定、声の特徴、音域、制作背景、関連作品と配布先をまとめています。"
+        "description": "UTAUキャラクター「友人（Eugene）」とオリジナル日本語CVVC音源の紹介。プロフィール、声の特徴、音域、制作資料、関連作品、配布先を掲載しています。"
       }
     },
     {
@@ -66,12 +66,12 @@
       "en": {
         "path": "history.html",
         "title": "友人 — Voicebank Development & Revision History",
-        "description": "Follow the development of 友人 from preserved voice recordings and the original CVVC release to 友人RE, with revision dates and production notes."
+        "description": "A dated record of 友人 voicebank development, from the original CVVC recording and early music releases to 友人RE v2.0, with production notes."
       },
       "ja": {
         "path": "ja/history.html",
         "title": "友人 — 履歴と改訂",
-        "description": "友人（Eugene）ボイスバンクの制作・改訂履歴。保存音声をもとにした初期制作、オリジナル版の公開、友人REの追加録音、技術作業と2026年10月の公開を時系列で記録しています。"
+        "description": "友人（Eugene）ボイスバンクの制作・改訂記録。オリジナルCVVC音源と初期の楽曲、友人RE v2.0の追加録音、技術作業、公開日を時系列で掲載しています。"
       }
     },
     {

@@ -13,6 +13,8 @@ const base = new URL(BASE_URL);
 const pages = (manifest.pages || []).filter((page) => page.public !== false);
 const errors = [];
 const warnings = [];
+let jsonLdBlocksChecked = 0;
+let socialImagesChecked = 0;
 const read = (file) => fs.readFile(path.join(ROOT, file), "utf8");
 const exists = async (file) => {
   try {
@@ -86,6 +88,18 @@ function addError(message) {
   errors.push(message);
 }
 
+if (
+  base.protocol !== "https:" ||
+  base.username ||
+  base.password ||
+  base.search ||
+  base.hash
+) {
+  addError(
+    "site-pages.json baseUrl must be an absolute HTTPS production URL without credentials, query parameters or a fragment.",
+  );
+}
+
 const expectedByLanguage = { en: [], ja: [] };
 const htmlByPublicUrl = new Map();
 const pagesByPath = new Map();
@@ -96,6 +110,61 @@ for (const page of pages) {
     pagesByPath.set(file, { page, language, entry });
     const expectedUrl = publicUrl(file);
     const html = await read(file);
+    for (const match of html.matchAll(
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+    )) {
+      try {
+        const parsed = JSON.parse(match[1].trim());
+        if (!parsed || typeof parsed !== "object") {
+          throw new Error("JSON-LD root must be an object or array.");
+        }
+        jsonLdBlocksChecked++;
+      } catch (error) {
+        addError(file + ": invalid JSON-LD: " + error.message);
+      }
+    }
+
+    const socialImages = [
+      {
+        label: "og:image",
+        url: meta(html, "og:image", "property"),
+        alt: meta(html, "og:image:alt", "property"),
+      },
+      {
+        label: "twitter:image",
+        url: meta(html, "twitter:image"),
+        alt: meta(html, "twitter:image:alt"),
+      },
+    ];
+    for (const image of socialImages) {
+      if (!image.url) {
+        addError(file + ": missing " + image.label + ".");
+        continue;
+      }
+      if (!image.alt) addError(file + ": missing alt text for " + image.label + ".");
+      socialImagesChecked++;
+      try {
+        const imageUrl = new URL(image.url, expectedUrl);
+        if (imageUrl.origin === base.origin) {
+          if (!imageUrl.pathname.startsWith(base.pathname)) {
+            addError(file + ": " + image.label + " leaves the production site base path.");
+          } else {
+            const relativeImagePath = decodeURIComponent(
+              imageUrl.pathname.slice(base.pathname.length),
+            );
+            const absoluteImagePath = path.resolve(ROOT, relativeImagePath);
+            if (
+              !absoluteImagePath.startsWith(ROOT + path.sep) ||
+              !(await exists(absoluteImagePath))
+            ) {
+              addError(file + ": " + image.label + " asset does not exist: " + image.url);
+            }
+          }
+        }
+      } catch (error) {
+        addError(file + ": invalid " + image.label + " URL: " + error.message);
+      }
+    }
     htmlByPublicUrl.set(expectedUrl, html);
     expectedByLanguage[language].push({ file, expectedUrl, entry });
   }
@@ -277,6 +346,13 @@ for (const [currentUrl, html] of allHtml) {
 }
 
 const sitemap = await read("sitemap.xml");
+if (
+  !/^<\?xml\s+version=["']1\.0["']/i.test(sitemap.trim()) ||
+  !/<urlset\b[^>]*>/i.test(sitemap) ||
+  !/<\/urlset>\s*$/.test(sitemap)
+) {
+  addError("sitemap.xml is not a complete XML urlset document.");
+}
 const sitemapUrls = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((m) =>
   m[1].trim(),
 );
@@ -302,6 +378,24 @@ for (const url of sitemapUrls)
 const sitemapEntries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(
   (m) => m[1],
 );
+const expectedAlternatesByUrl = new Map();
+for (const page of pages) {
+  const englishUrl = publicUrl(page.en.path);
+  const japaneseUrl = publicUrl(page.ja.path);
+  const defaultEntry = page[manifest.defaultLanguage || "en"];
+  if (!defaultEntry?.path) {
+    addError(page.id + ": defaultLanguage does not resolve to a public page.");
+    continue;
+  }
+  const xDefaultUrl = publicUrl(defaultEntry.path);
+  for (const url of [englishUrl, japaneseUrl]) {
+    expectedAlternatesByUrl.set(url, {
+      en: englishUrl,
+      ja: japaneseUrl,
+      xDefault: xDefaultUrl,
+    });
+  }
+}
 for (const entry of sitemapEntries) {
   const loc = (entry.match(/<loc>([\s\S]*?)<\/loc>/i) || [])[1]?.trim();
   const english = (entry.match(/hreflang="en"\s+href="([^"]+)"/i) || [])[1];
@@ -312,6 +406,19 @@ for (const entry of sitemapEntries) {
     addError("sitemap entry is missing loc or a language alternate.");
   else if (![english, japanese, xdefault].includes(loc))
     addError("sitemap entry loc is not one of its language alternates: " + loc);
+  else {
+    const expected = expectedAlternatesByUrl.get(loc);
+    if (!expected) {
+      addError("sitemap entry has no matching public manifest route: " + loc);
+    } else {
+      if (english !== expected.en)
+        addError("sitemap hreflang=en mismatch for " + loc);
+      if (japanese !== expected.ja)
+        addError("sitemap hreflang=ja mismatch for " + loc);
+      if (xdefault !== expected.xDefault)
+        addError("sitemap hreflang=x-default mismatch for " + loc);
+    }
+  }
 }
 const robots = await read("robots.txt");
 if (!robots.includes(new URL("sitemap.xml", BASE_URL).href))
@@ -323,6 +430,8 @@ const result = {
   uniqueTitles: expectedByLanguage.en.length + expectedByLanguage.ja.length,
   canonicalDeclarationsChecked: expectedSitemap.length,
   hreflangDeclarationsChecked: expectedSitemap.length * 3,
+  jsonLdBlocksChecked,
+  socialImagesChecked,
   sitemapUrls: sitemapUrls.length,
   internalReferencesChecked: localLinksChecked,
   fragmentReferencesChecked: localFragmentsChecked,
