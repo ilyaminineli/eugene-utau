@@ -87,6 +87,8 @@ The original **友人** bank is a Japanese CVVC UTAU voicebank with a warm, gent
 | `_A3`           | G#3–B7 |
 | `F3`            | C1–F#4 |
 
+The original-bank suffix `F3` follows the creator-confirmed specification. The GitHub release summary lists `_F3`; the original package metadata is not tracked here, so the packaged alias remains unverified. See [VOICEBANK.md](VOICEBANK.md) for the source note.
+
 ### 友人RE — subbanks and ranges
 
 | Subbank / pitch | Range  |

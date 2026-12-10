@@ -24,6 +24,8 @@ The original Japanese CVVC voicebank remains available as its own release.
 | `_A3`           | G#3–B7 |
 | `F3`            | C1–F#4 |
 
+The creator-confirmed specification uses `F3` for the third suffix; the GitHub release summary lists `_F3`. The original package metadata is not tracked here, so the packaged alias is not independently verified. See [VOICEBANK.md](docs/VOICEBANK.md) for the source note.
+
 - Recommended tools: TIPS, Moresampler, WORLDLINE-R, wavtool4vcv
 
 See [Character](eugene.html) and [Technical Specification](docs/VOICEBANK.md).

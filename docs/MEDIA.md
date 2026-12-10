@@ -12,7 +12,7 @@ This index covers published works in which 友人 (Eugene) or 友人RE is credit
 - **Short clip:** [29-second announcement clip](https://youtu.be/4VDlmj1DYJo)
 - **Credits:** Song, lyrics, tuning and character design — Ilya Minin (Eli); voicebank setup and retouching — eikton
 
-The song takes place in the Forest of White Bells. A forgotten voice looks for warmth, freedom, a name, or perhaps happiness itself. The original bank's GitHub release followed on 12 June 2026.
+The video description presents 友人 as an androgynous voicebank built from restored fragments, preserved phonemes and heavily processed memory. It places the song in the Forest of White Bells, where a forgotten voice searches for warmth, freedom, a name, or perhaps happiness itself. The original voicebank's GitHub release was published on 12 June 2026.
 
 ### まだ笑える (I Can Still Laugh)
 
@@ -22,18 +22,17 @@ The song takes place in the Forest of White Bells. A forgotten voice looks for w
 - **Short clip:** [17-second announcement clip](https://youtu.be/cigN6qriaNU)
 - **Credits:** Video, art and production — Ilya Minin (Eli); voicebank setup and retouching — eikton
 
-The narrator has learned to meet difficulty with laughter. As the refrain returns, the line “I can still laugh” becomes less reassuring, and the distinction between being well and appearing well begins to break down. This is the entry song for the RE generation.
+The video description frames laughter as the narrator's way of surviving. The lyrics gradually undermine the repeated claim that everything is fine; an opossum that feigns death becomes the narrator's point of comparison. This is the entry song for the RE generation.
 
 ## Collaborations and other appearances
 
 ### Gonshan
 
+- **Date:** 10 August 2026 (video publication)
 - **Voices:** タキスマナ (Takismana) + 友人 (Eugene)
-- **Based on:** Poetry by Kitahara Hakushū (北原白秋)
+- **Based on:** Kitahara Hakushū's Higanbana (曼珠沙華), from the 1911 poetry collection *Omoide* (思ひ出)
 - **Video:** [YouTube](https://youtu.be/0SrTzStv-j4)
-- **Credits noted in the release post:** Visual materials, tuning and mastering — Ilya Minin (Eli)
-
-Eugene appears alongside Takismana in this collaboration.
+The video description presents an experimental visual-music piece based on Kitahara Hakushū's “Higanbana” (曼珠沙華), published in the 1911 poetry collection *Omoide* (思ひ出). The score uses an In-Sen pentatonic scale, and the visuals use digital collage. The story follows a father who returns to his daughter's grave to gather red spider lilies; her spirit speaks through the flowers. Takismana and Eugene are the credited voicebanks.
 
 ### 山は覚えている (The Mountain Remembers)
 
@@ -42,10 +41,10 @@ Eugene appears alongside Takismana in this collaboration.
 - **Video:** [Experimental music video](https://youtu.be/wpBQbRItMnc)
 - **Credits:** Music, sound design, video concept and editing — Ilya Minin (Eli)
 
-An experimental audiovisual work built from a journey through Mount Fuji, the Fuji Five Lakes, Aokigahara and Lake Saiko. Eugene is one of three UTAU voicebanks credited for the work; it is not a solo Eugene track.
+The video description says the film was made from places visited around Mount Fuji, the Fuji Five Lakes, Aokigahara Forest and Lake Saiko, combining field recordings with fragments of memory. It is not presented as a documentary of Japan, but as an imagined soundscape. The three credited voicebanks are Akane Iirai, Eugene and Takismana.
 
 ## Archive scope
 
-The Japanese Wellerman cover using Takismana and Akane Iirai is not listed here because its published credits do not include Eugene. Unidentified clips are also excluded until their titles and credits can be checked.
+Entries are included when a published source identifies 友人 or 友人RE among the participating voicebanks. Items whose titles, dates or credits cannot be checked against a source are left out until that information is available.
 
 For each new entry, record the title, publication date, participating voicebanks, Eugene's role, source link and available credits.
